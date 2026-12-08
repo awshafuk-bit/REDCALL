@@ -20,6 +20,7 @@ export default defineConfig({
         howItWorks: resolve(root, 'how-it-works.html'),
         faq: resolve(root, 'faq.html'),
         security: resolve(root, 'security.html'),
+        getApp: resolve(root, 'get.html'),
         notFound: resolve(root, '404.html'),
       },
     },
