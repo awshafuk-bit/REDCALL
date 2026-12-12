@@ -168,7 +168,8 @@ summary:focus-visible {
       padding-block: 0.625rem;
     }
     /* Vertical padding on an inline link enlarges the tap area without moving any text. */
-    a[href^='mailto:'] {
+    a[href^='mailto:'],
+    a[href^='tel:'] {
       padding-block: 0.9375rem;
     }
   }
