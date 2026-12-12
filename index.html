@@ -20,6 +20,8 @@
     <meta property="og:description" content="RedCall helps workplaces alert staff during emergencies, track who is safe or needs assistance, and coordinate responses in real time." />
     <meta name="twitter:title" content="RedCall | Workplace Emergency Alerts &amp; Response Coordination" />
     <meta name="twitter:description" content="RedCall helps workplaces alert staff during emergencies, track who is safe or needs assistance, and coordinate responses in real time." />
+    <!-- Structured data. The last sameAs entry (share.google/ldGAiNjbCcmS3SV3O) is the Google Business Profile:
+         replace it with the resolved maps.app.goo.gl or maps/place URL when available. JSON cannot hold comments, so the note lives here. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -28,23 +30,39 @@
             "@type": "Organization",
             "@id": "https://redcall.com.au/#organization",
             "name": "RedCall",
-            "alternateName": "RedCall by Valmere Group",
+            "alternateName": [
+              "RedCall by Valmere Group",
+              "RedCall Australia"
+            ],
             "legalName": "Valmere Group Pty Ltd",
             "url": "https://redcall.com.au/",
             "logo": "https://redcall.com.au/icon-512.png",
-            "description": "RedCall is incident response software for workplaces in Australia.",
+            "image": "https://redcall.com.au/og-image.png",
+            "description": "RedCall is incident response and emergency alert software for workplaces across Australia and New Zealand.",
             "email": "info@redcall.com.au",
+            "telephone": "+61489020900",
             "taxID": "13 702 167 780",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Valmere Group Pty Ltd"
+            },
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Melbourne",
               "addressRegion": "VIC",
               "addressCountry": "AU"
             },
-            "areaServed": "AU",
+            "areaServed": [
+              "AU",
+              "NZ"
+            ],
+            "foundingDate": "2026",
             "sameAs": [
               "https://www.linkedin.com/company/redcallau/",
-              "https://x.com/RedCallANZ"
+              "https://x.com/RedCallANZ",
+              "https://apps.apple.com/au/app/redcall/id6822684908",
+              "https://play.google.com/store/apps/details?id=au.com.redcall.app",
+              "https://share.google/ldGAiNjbCcmS3SV3O"
             ]
           },
           {
@@ -60,9 +78,18 @@
             "@type": "SoftwareApplication",
             "name": "RedCall",
             "applicationCategory": "BusinessApplication",
-            "operatingSystem": "iOS",
-            "description": "Incident response software that turns one alert into a coordinated team response.",
+            "operatingSystem": "iOS, Android",
+            "description": "Turns one alert into a coordinated team response.",
             "url": "https://redcall.com.au/",
+            "downloadUrl": [
+              "https://apps.apple.com/au/app/redcall/id6822684908",
+              "https://play.google.com/store/apps/details?id=au.com.redcall.app"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "AUD"
+            },
             "publisher": {
               "@id": "https://redcall.com.au/#organization"
             }
