@@ -5,23 +5,33 @@
      third-party font requests. */
   --font-sans: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Baskerville,
     'Century Schoolbook', Georgia, 'Times New Roman', Times, serif;
-  --color-ink: #f5f3ef;
-  --color-ink-soft: #a8a29a;
-  --color-paper: #000000;
+  --color-ink: #f4f4f5;
+  --color-ink-soft: #a1a1aa;
+  --color-paper: #0a0a0a;
   --color-paper-tint: #0a0a0a;
-  --color-surface: #121211;
-  --color-line: #2b2a27;
+  --color-surface: #111113;
+  --color-line: #27272a;
   --color-brand: #9f1d1d;
   --color-brand-dark: #7d1616;
-  --color-brand-text: #d98b8b;
+  --color-brand-text: #e58a8a;
   --color-safe: #4ade80;
   --color-notice-bg: #fffbeb;
   --color-notice-border: #d69e2e;
   --color-notice-text: #78350f;
 }
 
-/* The page background lives on the root element so the fixed light layer can sit
-   behind all content while still being visible. */
+/* Design tokens as plain CSS variables on :root. Near-black page, off-white text, one red accent.
+   The red is the brand red the site already used for its buttons. */
+:root {
+  --bg: #0a0a0a;
+  --text: #f4f4f5;
+  --text-soft: #a1a1aa;
+  --line: #27272a;
+  --accent: #9f1d1d;
+  --accent-dark: #7d1616;
+  --accent-text: #e58a8a;
+}
+
 html {
   scroll-behavior: auto;
   color-scheme: dark;
@@ -32,7 +42,7 @@ html {
 }
 
 body {
-  background: transparent;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -77,78 +87,32 @@ summary:focus-visible {
     @apply mx-auto w-full px-6 sm:px-8 lg:px-12 xl:px-20 2xl:px-28;
   }
 
-  /* Frosted glass surfaces. Translucent rather than see-through: a thin light film over a
-     blurred backdrop, a hairline edge, and an inner top highlight, so the page light behind
-     reads through softly without washing out the text on top. */
-  .glass-panel {
-    border-radius: 1rem;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
-      rgba(9, 9, 9, 0.52);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(26px) saturate(165%);
-    -webkit-backdrop-filter: blur(26px) saturate(165%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.09),
-      0 24px 60px -28px rgba(0, 0, 0, 0.75);
+  /* Flat surfaces: solid fills and hairline edges. No gradients, blur or shadows. */
+  .panel {
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
   }
-
-  /* Full-width band version: same film, squared off, hairline on the top edge only. */
-  .glass-band {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
-      rgba(9, 9, 9, 0.42);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  .band {
+    border-top: 1px solid var(--color-line);
   }
-
-  .glass-header {
-    background: rgba(8, 8, 8, 0.55);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-  }
-
-  /* One light for the whole page: a single fixed layer behind all content. */
-  .page-light {
-    @apply pointer-events-none fixed inset-0;
-    z-index: -10;
-    background:
-      radial-gradient(ellipse 70% 75% at 50% 105%, rgba(196, 52, 47, 0.34), transparent 70%),
-      radial-gradient(ellipse 120% 90% at 50% 100%, rgba(125, 22, 22, 0.28), transparent 72%),
-      #000000;
-  }
-
-  .page-light-vignette {
-    @apply pointer-events-none fixed inset-0;
-    z-index: -9;
-    background: radial-gradient(
-      ellipse at center,
-      transparent 0%,
-      rgba(0, 0, 0, 0.08) 55%,
-      rgba(0, 0, 0, 0.4) 100%
-    );
+  .site-header {
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--color-brand-dark)];
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 12px 28px -14px rgba(159, 29, 29, 0.9);
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--color-brand-dark)];
   }
-  .btn-glass {
-    @apply inline-flex items-center justify-center rounded-lg px-7 py-3 text-sm font-semibold tracking-wide text-[var(--color-ink)] transition-colors duration-200;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-7 py-3 text-sm font-semibold tracking-wide text-[var(--color-ink)] transition-colors duration-200;
+    border: 1px solid #3f3f46;
   }
-  .btn-glass:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.24);
+  .btn-quiet:hover {
+    border-color: var(--color-ink-soft);
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-[var(--color-brand-text)] uppercase;
   }
   .nav-link {
     @apply text-[0.95rem] text-[var(--color-ink-soft)] transition-colors duration-150 hover:text-[var(--color-ink)];
@@ -181,10 +145,8 @@ summary:focus-visible {
      field is under 16px. Keeping it at 16px stops that without disabling pinch-zoom. */
   .field-input {
     @apply w-full rounded-lg px-4 py-3 text-base text-[var(--color-ink)] transition-colors duration-200 placeholder:text-[var(--color-ink-soft)];
-    background: rgba(255, 255, 255, 0.05);
+    background: #111113;
     border: 1px solid rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
   .field-input:hover {
     border-color: rgba(255, 255, 255, 0.65);
