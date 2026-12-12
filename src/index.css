@@ -111,6 +111,12 @@ summary:focus-visible {
   .btn-quiet:hover {
     border-color: var(--color-ink-soft);
   }
+  /* Safety notice: kept prominent. */
+  .callout {
+    border-left: 2px solid var(--color-brand);
+    padding-left: 1rem;
+    color: var(--color-ink) !important;
+  }
   .eyebrow {
     @apply text-xs font-semibold tracking-[0.18em] text-[var(--color-brand-text)] uppercase;
   }
