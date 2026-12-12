@@ -137,53 +137,140 @@
     </header>
 
     <main id="main">
-      <!-- Hero -->
-      <section class="relative overflow-hidden">
-        <svg
-          class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.13]"
-          viewBox="0 0 1200 800"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="600" cy="400" r="230" stroke="white" stroke-width="0.75" />
-          <circle cx="600" cy="400" r="310" stroke="white" stroke-width="0.5" />
-          <line x1="600" y1="20" x2="600" y2="150" stroke="white" stroke-width="0.75" />
-          <line x1="600" y1="650" x2="600" y2="780" stroke="white" stroke-width="0.75" />
-          <line x1="240" y1="400" x2="350" y2="400" stroke="white" stroke-width="0.75" />
-          <line x1="850" y1="400" x2="960" y2="400" stroke="white" stroke-width="0.75" />
-        </svg>
+      <!-- Hero: static now. The video slot below is ready for a background video later. -->
+      <section class="relative overflow-hidden border-b border-[var(--color-line)]">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+          <!-- HERO VIDEO SLOT — uncomment and add /hero.mp4 + /hero-poster.png when ready.
+          <video
+            class="absolute inset-0 h-full w-full object-cover opacity-40"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="/hero-poster.png"
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+          -->
+          <svg
+            class="absolute inset-0 h-full w-full opacity-[0.1]"
+            viewBox="0 0 1200 800"
+            preserveAspectRatio="xMaxYMid slice"
+            fill="none"
+          >
+            <circle cx="900" cy="400" r="230" stroke="white" stroke-width="0.75" />
+            <circle cx="900" cy="400" r="330" stroke="white" stroke-width="0.5" />
+            <circle cx="900" cy="400" r="430" stroke="white" stroke-width="0.5" />
+            <line x1="900" y1="20" x2="900" y2="150" stroke="white" stroke-width="0.75" />
+            <line x1="900" y1="650" x2="900" y2="780" stroke="white" stroke-width="0.75" />
+          </svg>
+        </div>
 
-        <div class="relative flex min-h-[600px] w-full items-center py-16 sm:min-h-[80svh] sm:py-0">
-          <div class="container-page py-16 text-center">
-            <h1
-              class="mx-auto max-w-4xl text-3xl leading-tight text-[var(--color-ink)] sm:text-5xl 2xl:max-w-6xl 2xl:text-6xl"
-            >
-              Workplace Emergency Alerts &amp; Response Coordination
-            </h1>
-            <p
-              class="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-[var(--color-ink)] sm:text-xl 2xl:max-w-4xl 2xl:text-2xl"
-            >
-              RedCall helps workplaces alert staff during emergencies, track who is safe or needs assistance, and coordinate responses in real time.
-            </p>
-            <p
-              class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--color-ink-soft)] 2xl:max-w-3xl 2xl:text-xl"
-            >
-              Built for the moments a workplace can't afford confusion.
-            </p>
-            <div class="mt-10 flex items-center justify-center">
-              <a href="/about#demo" class="btn-primary">Book a demo</a>
-            </div>
+        <div class="container-page relative py-24 sm:py-32 lg:py-40">
+          <p class="eyebrow">Workplace Emergency Alerts &amp; Response Coordination</p>
+          <h1
+            class="mt-6 max-w-5xl text-5xl leading-[1.05] tracking-tight text-[var(--color-ink)] sm:text-6xl lg:text-7xl 2xl:text-8xl"
+          >
+            One alert. One team. One coordinated response.
+          </h1>
+          <p
+            class="mt-8 max-w-2xl text-xl leading-relaxed text-[var(--color-ink-soft)] sm:text-2xl"
+          >
+            When something happens at work, everyone knows at once — and everyone knows who's safe.
+          </p>
+          <div class="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="/about#demo" class="btn-primary">Book a demo</a>
+            <a href="/how-it-works" class="btn-quiet">How it works</a>
           </div>
         </div>
       </section>
 
+      <!-- App store links -->
+      <section class="border-b border-[var(--color-line)]">
+        <div
+          class="container-page flex flex-col gap-1 py-5 text-base text-[var(--color-ink-soft)] sm:flex-row sm:items-center sm:gap-8"
+        >
+          <p>Available on iPhone and Android.</p>
+          <ul class="flex flex-wrap gap-x-8">
+            <li>
+              <a
+                href="https://apps.apple.com/au/app/redcall/id6822684908"
+                class="inline-flex min-h-11 items-center text-[var(--color-ink)] underline underline-offset-4 hover:text-[var(--color-brand-text)]"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="RedCall on the App Store (opens in a new tab)"
+                >App Store</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://play.google.com/store/apps/details?id=au.com.redcall.app"
+                class="inline-flex min-h-11 items-center text-[var(--color-ink)] underline underline-offset-4 hover:text-[var(--color-brand-text)]"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="RedCall on Google Play (opens in a new tab)"
+                >Google Play</a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How RedCall works: three value blocks -->
+      <section class="border-b border-[var(--color-line)]">
+        <div class="container-page py-20 sm:py-28">
+          <p class="eyebrow">How RedCall works</p>
+          <h2
+            class="mt-5 max-w-4xl text-3xl leading-snug text-[var(--color-ink)] sm:text-4xl 2xl:text-5xl"
+          >
+            RedCall helps workplaces alert staff during emergencies, track who is safe or needs
+            assistance, and coordinate responses in real time.
+          </h2>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            Built in Melbourne for workplaces across Australia and New Zealand. Built for the
+            moments a workplace can't afford confusion.
+          </p>
+
+          <div class="mt-16 border-t border-[var(--color-line)]">
+            <div class="grid gap-4 border-b border-[var(--color-line)] py-10 md:grid-cols-12 md:gap-10">
+              <h3 class="text-3xl leading-tight text-[var(--color-ink)] sm:text-4xl md:col-span-5">
+                One alert reaches the team.
+              </h3>
+              <p class="max-w-xl text-lg leading-relaxed text-[var(--color-ink-soft)] md:col-span-7">
+                No hunting for the right person, no relayed messages. Everyone on the team receives the alert at once, and people recorded as on site get the loud one.
+              </p>
+            </div>
+            <div class="grid gap-4 border-b border-[var(--color-line)] py-10 md:grid-cols-12 md:gap-10">
+              <h3 class="text-3xl leading-tight text-[var(--color-ink)] sm:text-4xl md:col-span-5">
+                Know who has answered.
+              </h3>
+              <p class="max-w-xl text-lg leading-relaxed text-[var(--color-ink-soft)] md:col-span-7">
+                Silence isn't treated as safety. Managers see who has replied and who hasn't, and reminders go to anyone who hasn't answered.
+              </p>
+            </div>
+            <div class="grid gap-4 border-b border-[var(--color-line)] py-10 md:grid-cols-12 md:gap-10">
+              <h3 class="text-3xl leading-tight text-[var(--color-ink)] sm:text-4xl md:col-span-5">
+                Every incident, documented.
+              </h3>
+              <p class="max-w-xl text-lg leading-relaxed text-[var(--color-ink-soft)] md:col-span-7">
+                What happened, who responded and how long it took. Recorded automatically, and a PDF report is emailed to the workplace after the incident ends.
+              </p>
+            </div>
+          </div>
+
+          <ul class="mt-10 flex flex-wrap gap-x-8 text-base">
+            <li><a href="/how-it-works" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--color-brand-text)]">How it works</a></li>
+            <li><a href="/security" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--color-brand-text)]">Security</a></li>
+            <li><a href="/faq" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--color-brand-text)]">FAQ</a></li>
+            <li><a href="/about" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--color-brand-text)]">About us</a></li>
+          </ul>
+        </div>
+      </section>
+
       <!-- See RedCall in your workplace -->
-      <section class="band">
-        <div class="container-page py-20">
+      <section class="border-b border-[var(--color-line)]">
+        <div class="container-page py-20 sm:py-28">
           <div class="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-20">
             <div>
-              <h2 class="text-3xl leading-snug text-[var(--color-ink)] 2xl:text-4xl">
+              <h2 class="text-3xl leading-snug text-[var(--color-ink)] sm:text-4xl 2xl:text-5xl">
                 See RedCall in your workplace
               </h2>
               <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-ink-soft)]">
@@ -208,18 +295,18 @@
               </p>
             </div>
 
-            <div class="border-t border-white/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-20">
+            <div class="border-t border-[var(--color-line)] pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-20">
               <h3 class="text-sm font-semibold tracking-[0.18em] text-[var(--color-ink-soft)] uppercase">
                 What we'll cover
               </h3>
               <ul class="mt-6 space-y-4 text-base text-[var(--color-ink-soft)]">
-                <li class="border-b border-white/10 pb-4">
+                <li class="border-b border-[var(--color-line)] pb-4">
                   How one alert reaches your team
                 </li>
-                <li class="border-b border-white/10 pb-4">
+                <li class="border-b border-[var(--color-line)] pb-4">
                   What staff see, and how they reply
                 </li>
-                <li class="border-b border-white/10 pb-4">
+                <li class="border-b border-[var(--color-line)] pb-4">
                   How management coordinates the response in real time
                 </li>
                 <li>How incidents are recorded automatically</li>
@@ -232,37 +319,51 @@
         </div>
       </section>
 
-      <!-- How RedCall works: transparent so the page light shows through around the cards. -->
-      <section class="border-t border-white/10">
-        <div class="container-page py-20">
-          <h2 class="text-3xl leading-snug text-[var(--color-ink)] 2xl:text-4xl">
-            How RedCall works
+      <!-- Privacy-strength block -->
+      <section class="border-b border-[var(--color-line)]">
+        <div class="container-page py-20 sm:py-28">
+          <p class="eyebrow">Privacy</p>
+          <h2
+            class="mt-5 max-w-4xl text-4xl leading-tight tracking-tight text-[var(--color-ink)] sm:text-5xl 2xl:text-6xl"
+          >
+            Private by design.
           </h2>
-          <div class="mt-12 grid gap-8 md:grid-cols-3">
-            <div class="panel p-8">
-              <h3 class="text-xl leading-snug text-[var(--color-ink)]">
-                One alert reaches the team.
-              </h3>
-              <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">
-                No hunting for the right person, no relayed messages. Everyone on the team receives the alert at once, and people recorded as on site get the loud one.
-              </p>
-            </div>
-            <div class="panel p-8">
-              <h3 class="text-xl leading-snug text-[var(--color-ink)]">
-                Know who has answered.
-              </h3>
-              <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">
-                Silence isn't treated as safety. Managers see who has replied and who hasn't, and reminders go to anyone who hasn't answered.
-              </p>
-            </div>
-            <div class="panel p-8">
-              <h3 class="text-xl leading-snug text-[var(--color-ink)]">
-                Every incident, documented.
-              </h3>
-              <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">
-                What happened, who responded and how long it took. Recorded automatically, and a PDF report is emailed to the workplace after the incident ends.
-              </p>
-            </div>
+          <p class="mt-8 max-w-3xl text-xl leading-relaxed text-[var(--color-ink-soft)]">
+            RedCall uses your phone's location on the device to know who's on site. Your actual location never leaves your phone — we only receive 'on site' or 'off site'.
+          </p>
+          <p class="mt-8 text-base">
+            <a href="/security" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--color-brand-text)]">Read about security</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Get the app -->
+      <section>
+        <div class="container-page py-20 sm:py-28">
+          <p class="eyebrow">Download</p>
+          <h2
+            class="mt-5 max-w-4xl text-4xl leading-tight tracking-tight text-[var(--color-ink)] sm:text-5xl"
+          >
+            Get the app
+          </h2>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            RedCall is available on iPhone and Android.
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a
+              href="https://apps.apple.com/au/app/redcall/id6822684908"
+              class="btn-primary w-full sm:w-auto"
+              target="_blank" rel="noopener noreferrer"
+              aria-label="Download on the App Store (opens in a new tab)"
+              >Download on the App Store</a
+            >
+            <a
+              href="https://play.google.com/store/apps/details?id=au.com.redcall.app"
+              class="btn-primary w-full sm:w-auto"
+              target="_blank" rel="noopener noreferrer"
+              aria-label="Get it on Google Play (opens in a new tab)"
+              >Get it on Google Play</a
+            >
           </div>
         </div>
       </section>
