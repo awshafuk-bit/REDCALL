@@ -192,3 +192,98 @@ summary:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Homepage only (body.home). The other pages move to this look later.
+   ------------------------------------------------------------------ */
+body.home {
+  --color-brand: #e11d2e;
+  --color-brand-dark: #bd1826;
+  --color-brand-text: #ff6b76;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Small bracketed section label: muted text, red brackets. */
+.home .section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.home .section-label::before,
+.home .section-label::after {
+  color: var(--color-brand);
+}
+.home .section-label::before {
+  content: '[ ';
+}
+.home .section-label::after {
+  content: ' ]';
+}
+
+/* The whole frame is always visible: the video carries its own text, so it is never cropped. */
+.home .hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 16 / 9;
+  max-height: calc(100svh - 6rem);
+  object-fit: contain;
+  background: var(--color-paper);
+}
+
+.home .store-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  min-width: 11rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #34343a;
+  background: #141416;
+  line-height: 1.25;
+  color: var(--color-ink);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.home .store-btn:hover {
+  border-color: #71717a;
+  background: #1d1d21;
+}
+.home .store-btn small {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+}
+.home .store-btn strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Fade and rise on scroll. JavaScript adds .will-reveal only to blocks below the screen, and
+   only when motion is allowed, so otherwise the content is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.will-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal.will-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

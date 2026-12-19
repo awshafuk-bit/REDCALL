@@ -77,3 +77,45 @@ if (demoForm) {
     }
   })
 }
+
+/* Homepage motion. Visitors who ask for reduced motion get a still poster with play controls,
+   and no scroll animation. */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const heroVideo = document.querySelector('[data-hero-video]')
+
+/* The file fades to black at the very end, so stop on the lit end card and stay there. */
+if (heroVideo) {
+  const holdAt = Number(heroVideo.dataset.holdAt)
+  const hold = () => {
+    if (!holdAt || heroVideo.currentTime < holdAt) return
+    heroVideo.removeEventListener('timeupdate', hold)
+    heroVideo.pause()
+  }
+  heroVideo.addEventListener('timeupdate', hold)
+}
+if (heroVideo && reducedMotion) {
+  heroVideo.removeAttribute('autoplay')
+  heroVideo.controls = true
+  heroVideo.load()
+}
+
+/* Only blocks that start below the screen are hidden and faded in. Anything already in view
+   stays visible, so content never depends on the observer firing. */
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    },
+    { threshold: 0.05 },
+  )
+  document.querySelectorAll('.reveal').forEach((item) => {
+    if (item.getBoundingClientRect().top < window.innerHeight) return
+    item.classList.add('will-reveal')
+    observer.observe(item)
+  })
+}
