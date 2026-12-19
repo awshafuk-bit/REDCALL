@@ -89,9 +89,9 @@ if (heroVideo && reducedMotion) {
   heroVideo.load()
 }
 
-const revealItems = document.querySelectorAll('.reveal')
-if (revealItems.length && !reducedMotion && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('reveal-ready')
+/* Only blocks that start below the screen are hidden and faded in. Anything already in view
+   stays visible, so content never depends on the observer firing. */
+if (!reducedMotion && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -100,7 +100,11 @@ if (revealItems.length && !reducedMotion && 'IntersectionObserver' in window) {
         observer.unobserve(entry.target)
       })
     },
-    { threshold: 0.1 },
+    { threshold: 0.05 },
   )
-  revealItems.forEach((item) => observer.observe(item))
+  document.querySelectorAll('.reveal').forEach((item) => {
+    if (item.getBoundingClientRect().top < window.innerHeight) return
+    item.classList.add('will-reveal')
+    observer.observe(item)
+  })
 }

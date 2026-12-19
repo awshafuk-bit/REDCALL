@@ -272,17 +272,17 @@ body.home {
   font-weight: 600;
 }
 
-/* Fade and rise on scroll. The class on <html> is only added by JavaScript when motion is
-   allowed, so without either the content is simply visible. */
+/* Fade and rise on scroll. JavaScript adds .will-reveal only to blocks below the screen, and
+   only when motion is allowed, so otherwise the content is simply visible. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-ready .reveal {
+  .reveal.will-reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
       opacity 0.6s ease,
       transform 0.6s ease;
   }
-  .reveal-ready .reveal.is-visible {
+  .reveal.will-reveal.is-visible {
     opacity: 1;
     transform: none;
   }
