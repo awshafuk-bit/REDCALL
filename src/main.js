@@ -85,15 +85,44 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const heroVideo = document.querySelector('[data-hero-video]')
 
 /* The file fades to black at the very end, so stop on the lit end card and stay there. */
+let heroHeld = false
 if (heroVideo) {
   const holdAt = Number(heroVideo.dataset.holdAt)
-  const hold = () => {
-    if (!holdAt || heroVideo.currentTime < holdAt) return
-    heroVideo.removeEventListener('timeupdate', hold)
+  heroVideo.addEventListener('timeupdate', () => {
+    if (heroHeld || !holdAt || heroVideo.currentTime < holdAt) return
+    heroHeld = true
     heroVideo.pause()
-  }
-  heroVideo.addEventListener('timeupdate', hold)
+  })
 }
+
+/* Sound: browsers only allow it to start by itself for some visitors. Try with sound, fall
+   back to muted, and let the button turn it on or off. */
+const soundButton = document.querySelector('[data-hero-sound]')
+if (heroVideo && soundButton) {
+  const label = () => {
+    soundButton.textContent = heroVideo.muted ? 'Turn sound on' : 'Mute'
+  }
+  heroVideo.addEventListener('volumechange', label)
+  soundButton.addEventListener('click', () => {
+    heroVideo.muted = !heroVideo.muted
+    if (heroVideo.muted) return
+    if (heroHeld || heroVideo.ended) {
+      heroHeld = false
+      heroVideo.currentTime = 0
+    }
+    heroVideo.play()
+  })
+  soundButton.hidden = false
+
+  if (!reducedMotion) {
+    heroVideo.muted = false
+    heroVideo.play().catch(() => {
+      heroVideo.muted = true
+      heroVideo.play().catch(() => {})
+    })
+  }
+}
+
 if (heroVideo && reducedMotion) {
   heroVideo.removeAttribute('autoplay')
   heroVideo.controls = true
