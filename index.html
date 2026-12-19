@@ -171,11 +171,13 @@
 
     <main id="main">
       <!-- Hero: the video carries its own headline, so nothing is laid over it. It plays once
-           (no loop) and holds on its last frame. Files live in public/. -->
+           (no loop) and stops on the end card at data-hold-at, just before the file fades to
+           black. Change that number if the video is replaced. Files live in public/. -->
       <section>
         <h1 class="sr-only">RedCall: Workplace Emergency Alerts &amp; Response Coordination</h1>
         <video
           data-hero-video
+          data-hold-at="36.4"
           class="hero-video"
           src="/hero.mp4"
           poster="/hero-poster.jpg"

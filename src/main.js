@@ -83,6 +83,17 @@ if (demoForm) {
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const heroVideo = document.querySelector('[data-hero-video]')
+
+/* The file fades to black at the very end, so stop on the lit end card and stay there. */
+if (heroVideo) {
+  const holdAt = Number(heroVideo.dataset.holdAt)
+  const hold = () => {
+    if (!holdAt || heroVideo.currentTime < holdAt) return
+    heroVideo.removeEventListener('timeupdate', hold)
+    heroVideo.pause()
+  }
+  heroVideo.addEventListener('timeupdate', hold)
+}
 if (heroVideo && reducedMotion) {
   heroVideo.removeAttribute('autoplay')
   heroVideo.controls = true
