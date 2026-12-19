@@ -77,3 +77,30 @@ if (demoForm) {
     }
   })
 }
+
+/* Homepage motion. Visitors who ask for reduced motion get a still poster with play controls,
+   and no scroll animation. */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const heroVideo = document.querySelector('[data-hero-video]')
+if (heroVideo && reducedMotion) {
+  heroVideo.removeAttribute('autoplay')
+  heroVideo.controls = true
+  heroVideo.load()
+}
+
+const revealItems = document.querySelectorAll('.reveal')
+if (revealItems.length && !reducedMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('reveal-ready')
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    },
+    { threshold: 0.1 },
+  )
+  revealItems.forEach((item) => observer.observe(item))
+}
