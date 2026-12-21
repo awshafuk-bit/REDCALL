@@ -471,3 +471,90 @@ body.home {
     transform: none;
   }
 }
+
+/* ---- Glass: see-through, blurred surfaces with a fine bright edge ---- */
+.site-header {
+  background: rgb(10 10 10 / 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+/* The blur must not trap the phone menu, which needs a solid backing to stay readable. */
+.site-header [data-nav-menu] {
+  background: rgb(10 10 10 / 0.92);
+}
+.site-header .btn-primary,
+.billboard .pill,
+.billboard .round-btn,
+.home .site-header nav[aria-label='Primary'] .nav-link[aria-current='page'] {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 6px 20px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+.site-header .btn-primary {
+  border-radius: 9999px;
+}
+.site-header .btn-primary:hover,
+.billboard .pill:hover,
+.billboard .round-btn:hover {
+  background: rgb(255 255 255 / 0.24);
+  border-color: rgb(255 255 255 / 0.5);
+}
+/* The main action keeps a tint of the brand red through the glass. */
+.site-header .btn-primary,
+.billboard .pill-light {
+  background: rgb(225 29 46 / 0.78);
+}
+.site-header .btn-primary:hover,
+.billboard .pill-light:hover {
+  background: rgb(225 29 46 / 0.92);
+}
+
+/* Homepage on wide screens: the film runs up behind a clear header. */
+@media (min-width: 1100px) {
+  .home .billboard {
+    margin-top: -5.5rem;
+    padding-top: 0.75rem;
+  }
+  .home .billboard-frame {
+    height: clamp(
+      calc((100vw - 2 * var(--edge)) / 2.2),
+      calc(100svh - 1.5rem),
+      calc((100vw - 2 * var(--edge)) * 0.5625)
+    );
+  }
+  .home .site-header {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background-color 0.25s;
+  }
+  .home .site-header > .container-page {
+    height: 5.5rem;
+    padding-block: 0;
+    padding-inline: calc(var(--edge) + 1.25rem);
+  }
+  /* A soft shade so the header stays readable over bright frames. */
+  .home .billboard-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 7rem;
+    background: linear-gradient(rgb(0 0 0 / 0.55), transparent);
+    pointer-events: none;
+  }
+  .home .site-header.is-scrolled {
+    background: rgb(10 10 10 / 0.55);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  .home .billboard-controls {
+    top: 5.5rem;
+    z-index: 2;
+  }
+}

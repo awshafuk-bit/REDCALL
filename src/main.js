@@ -155,3 +155,11 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     observer.observe(item)
   })
 }
+
+/* The header is clear over the homepage film and turns to glass once the page scrolls. */
+const siteHeader = document.querySelector('.site-header')
+if (siteHeader) {
+  const onScroll = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 24)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+}
