@@ -146,3 +146,16 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     observer.observe(item)
   })
 }
+
+/* FAQ accordion. Each question is a button with aria-expanded; answers start closed once this
+   runs, so without JavaScript every answer is simply visible. */
+document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'))
+  if (!panel) return
+  const set = (open) => {
+    button.setAttribute('aria-expanded', String(open))
+    panel.dataset.collapsed = String(!open)
+  }
+  set(false)
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'))
+})

@@ -96,59 +96,43 @@
     </header>
 
     <main id="main">
-      <!-- About Us -->
-      <section class="relative overflow-hidden">
-        <svg
-          class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.13]"
-          viewBox="0 0 1200 800"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="600" cy="400" r="230" stroke="white" stroke-width="0.75" />
-          <circle cx="600" cy="400" r="310" stroke="white" stroke-width="0.5" />
-          <line x1="600" y1="20" x2="600" y2="150" stroke="white" stroke-width="0.75" />
-          <line x1="240" y1="400" x2="350" y2="400" stroke="white" stroke-width="0.75" />
-          <line x1="850" y1="400" x2="960" y2="400" stroke="white" stroke-width="0.75" />
-        </svg>
-
-        <div class="relative container-page py-20 sm:py-24">
-          <h1 class="text-4xl leading-tight text-[var(--color-ink)] sm:text-5xl 2xl:text-6xl">
-            About Us
-          </h1>
-          <p class="mt-8 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            Most safety and security products are designed to solve a broad range of problems.
-          </p>
-          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink)]">
-            RedCall was built differently.
-          </p>
-          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            From the beginning, our focus has been workplaces and one specific challenge: what happens
-            when an incident requires an entire team to respond, not just one person.
-          </p>
-          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            When communication is fragmented, people work from different information. Updates get
-            missed. Assumptions get made. Managers are left trying to piece together a picture of
-            what's happening while the situation is still unfolding.
-          </p>
-          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            We continue to focus on workplace emergencies because we believe specialised systems
-            outperform generic ones. The better we understand the environments we're building for,
-            the better we can design for the people working in them.
-          </p>
-          <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            RedCall is owned and operated by Valmere Group Pty Ltd, an Australian company. We're
-            focused on understanding the safety, security and operational challenges workplaces face,
-            and turning those insights into practical solutions that work in the real world, not
-            just in a product demo.
-          </p>
+      <section class="page-intro">
+        <div class="container-page">
+          <h1 class="page-title">No one faces it alone.</h1>
+          <p class="lead">Emergency response for every workplace.</p>
         </div>
       </section>
 
-      <!-- Request a demo: a boxed card on a see-through section, so the page light shows around it. -->
+      <section class="page-body">
+        <div class="container-page">
+          <div class="topic reveal">
+            <h2>Why RedCall exists</h2>
+            <div class="prose">
+              <p>In an emergency, one person often knows first. Everyone else finds out too late.</p>
+              <p>When communication is fragmented, people work from different information. Updates get missed. Assumptions get made. Managers are left trying to piece together a picture of what's happening while the situation is still unfolding.</p>
+            </div>
+          </div>
+          <div class="topic reveal">
+            <h2>What we stand for</h2>
+            <div class="prose">
+              <p>No one faces it alone. Most safety and security products are designed to solve a broad range of problems. RedCall was built differently.</p>
+              <p>From the beginning, our focus has been workplaces and one specific challenge: what happens when an incident requires an entire team to respond, not just one person.</p>
+            </div>
+          </div>
+          <div class="topic reveal">
+            <h2>Our commitment</h2>
+            <div class="prose">
+              <p>We are committed to helping workplaces respond together. We continue to focus on workplace emergencies because we believe specialised systems outperform generic ones. The better we understand the environments we're building for, the better we can design for the people working in them.</p>
+              <p>RedCall is owned and operated by Valmere Group Pty Ltd, an Australian company. We're focused on understanding the safety, security and operational challenges workplaces face, and turning those insights into practical solutions that work in the real world, not just in a product demo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Request a demo: the form is this page's one invitation. -->
       <section id="demo" class="scroll-mt-20">
-        <div class="container-page py-20">
-          <div class="panel mx-auto max-w-2xl p-8 sm:p-10 2xl:max-w-3xl">
+        <div class="container-page pb-24 sm:pb-32">
+          <div class="panel max-w-2xl p-8 sm:p-10">
             <!-- Confirmation shown in place of the form once a request goes through. -->
             <div
               data-form-success

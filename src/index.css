@@ -602,3 +602,200 @@ body.home {
 .invite .btn-demo {
   margin-top: 2.5rem;
 }
+
+/* ==================================================================
+   Inner pages: the same type and spacing as the homepage.
+   ================================================================== */
+.page-intro {
+  padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+}
+.page-intro .lead a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.25em;
+}
+.page-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
+  max-width: 16ch;
+}
+.page-body {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.prose p {
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.prose p + p {
+  margin-top: 1.25rem;
+}
+.prose a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.25em;
+}
+.prose a:hover {
+  text-decoration-color: #fff;
+}
+.prose strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Topic rows: heading on the left, text on the right on wide screens. */
+.topic {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(2.25rem, 4.5vw, 3.75rem) 0;
+}
+.topic h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .topic {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+
+/* How It Works: big step numbers set in type, no boxes. */
+.step {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+}
+.step-num {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: rgb(255 255 255 / 0.24);
+  font-variant-numeric: tabular-nums;
+}
+.step h2 {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  color: #fff;
+  max-width: 22ch;
+}
+.step p {
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .step {
+    grid-template-columns: clamp(7rem, 14vw, 12rem) minmax(0, 1fr);
+  }
+}
+
+/* A plain note for the safety line: emphasis by colour, not by a box. */
+.note {
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #fff;
+}
+.note a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* FAQ accordion: large questions, a faint divider, smooth open and close. */
+.faq-list {
+  max-width: 52rem;
+}
+.faq-item + .faq-item {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+.faq-q {
+  margin: 0;
+  font-size: inherit;
+}
+.faq-q button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  text-align: left;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff;
+  cursor: pointer;
+}
+.faq-q button:hover .faq-icon {
+  color: #fff;
+}
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-ink-soft);
+  transition:
+    transform 0.35s var(--ease-out),
+    color 0.2s ease;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+  transition: transform 0.35s var(--ease-out);
+}
+[aria-expanded='true'] .faq-icon::after {
+  transform: rotate(0deg);
+}
+.faq-a {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.4s var(--ease-out);
+}
+.faq-a > div {
+  overflow: hidden;
+}
+.faq-a .prose {
+  padding-bottom: 2rem;
+}
+.faq-a[data-collapsed='true'] {
+  grid-template-rows: 0fr;
+}
+.faq-a[data-collapsed='true'] > div {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+
+/* One quiet invitation at the end of each page. */
+.page-invite {
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(5rem, 10vw, 8rem);
+}
+.page-invite p {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.page-invite .btn-demo {
+  margin-top: 1.75rem;
+}
