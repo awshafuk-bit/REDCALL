@@ -407,52 +407,51 @@ body.home {
    Homepage
    ================================================================== */
 
-/* ---- Hero, PC and tablet: the 16:9 film on black, as large as fits with the button still
-   in view. Nothing sits on the film except the small sound icon in its corner. ---- */
+/* ---- Hero: the film fills the first screen edge to edge, like a streaming service. ---- */
 .hero {
-  --cta-block: 7.5rem;
-  --film-h: min(56.25vw, 88svh, calc(100svh - var(--header-h) - var(--cta-block)));
-  background: #000;
-}
-.hero-media {
   position: relative;
+  background: #000;
 }
 .hero-frame {
   position: relative;
-  width: min(100%, calc(var(--film-h) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  margin-inline: auto;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
   background: #000;
 }
 .hero-video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: #000;
 }
-.hero-cta {
-  display: flex;
-  justify-content: center;
-  padding-top: 1.25rem;
+/* Ultrawide (wider than 2:1): cover would trim the captions near the bottom, so show the
+   whole film on black instead. */
+@media (min-aspect-ratio: 2/1) {
+  .hero-video {
+    object-fit: contain;
+  }
 }
-.hero-note {
-  margin: 0.875rem auto 0;
-  padding: 0 var(--edge);
-  text-align: center;
-  font-size: 0.9375rem;
-  color: var(--color-ink-soft);
+
+/* The nav sits on the film: clear, with a soft shade behind it, and solid once the page scrolls. */
+.home .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: linear-gradient(rgb(0 0 0 / 0.65), rgb(0 0 0 / 0));
+  transition: background-color 0.3s ease;
 }
-.hero-note strong {
-  font-weight: 500;
-  color: #fff;
+.home .site-header.is-scrolled,
+.home .site-header:has([data-open='true']) {
+  background: var(--color-paper);
 }
 
 /* Sound: a bare speaker icon with a soft shadow, bottom right of the film. */
 .sound-toggle {
   position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
+  right: max(var(--edge), 1rem);
+  bottom: 1.25rem;
   z-index: 2;
   display: inline-flex;
   height: 2.75rem;
@@ -484,33 +483,51 @@ body.home {
   transform: scale(0.6);
 }
 
-/* ---- Hero, phones in portrait: the 9:16 film fills the screen edge to edge. The film keeps
-   its bottom strip empty, so the button floats there. ---- */
+/* Scroll cue: small and faint, bottom centre. Larger screens only. */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-left: -1.375rem;
+  border-radius: 9999px;
+  color: #fff;
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg {
+    animation: cue-bob 2.4s ease-in-out infinite;
+  }
+}
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* The button lives on the film only on phones. */
+.hero-cta {
+  display: none;
+}
+
+/* ---- Phones in portrait: the 9:16 film full screen, the button in its empty bottom strip. ---- */
 @media (max-width: 767px) and (orientation: portrait) {
-  .home .site-header {
-    position: absolute;
-    inset: 0 0 auto;
-    background: linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
-  }
-  .home .site-header:has([data-open='true']) {
-    background: var(--color-paper);
-  }
-  .home .mobile-nav {
-    min-height: calc(100svh - var(--header-h));
-  }
-  .hero-frame {
-    width: 100%;
-    height: 100svh;
-    aspect-ratio: auto;
-  }
-  .hero-video {
-    object-fit: cover;
-  }
-  /* Wider than 9:16 (rare in portrait): show the whole film rather than trim its captions. */
-  @media (min-aspect-ratio: 9/16) {
-    .hero-video {
-      object-fit: contain;
-    }
+  .scroll-cue {
+    display: none;
   }
   .hero-cta {
     position: absolute;
@@ -519,7 +536,8 @@ body.home {
     /* Centred in the bottom 8% of the film, lifted clear of the home bar. */
     bottom: max(calc(4svh - 1.5rem), env(safe-area-inset-bottom));
     z-index: 2;
-    padding: 0;
+    display: flex;
+    justify-content: center;
   }
   .hero-cta .btn-demo {
     min-height: 3rem;
@@ -528,9 +546,6 @@ body.home {
   .sound-toggle {
     right: 0.75rem;
     bottom: max(calc(4svh - 1.375rem), env(safe-area-inset-bottom));
-  }
-  .hero-note {
-    margin-top: 1.5rem;
   }
 }
 
@@ -548,25 +563,64 @@ body.home {
 }
 .lead {
   margin-top: 2rem;
-  max-width: 34rem;
+  max-width: 36rem;
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--color-ink-soft);
 }
-.lines {
-  padding: clamp(3rem, 7vw, 6rem) 0;
+.home-section {
+  padding: clamp(4rem, 9vw, 8rem) 0;
 }
-.line {
-  font-size: clamp(2.125rem, 5.4vw, 5rem);
+.section-title {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.035em;
   color: #fff;
+  max-width: 18ch;
 }
-.line + .line {
-  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+.home-steps {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
 }
-.line span {
+.home-steps h3,
+.home-facts h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  color: #fff;
+}
+.home-steps .step-num {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+}
+.home-steps p,
+.home-facts p {
+  margin-top: 0.75rem;
+  max-width: 26rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+.home-facts {
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+@media (min-width: 768px) {
+  .home-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.honest-note {
+  margin-top: 2rem;
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--color-ink-soft);
 }
 .trust {

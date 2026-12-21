@@ -86,9 +86,10 @@ const heroVideo = document.querySelector('[data-hero-video]')
 const soundButton = document.querySelector('[data-hero-sound]')
 
 if (heroVideo) {
-  /* Phones in portrait get the 9:16 film, everything else the 16:9 one. Chosen here rather than
-     with <source media>, and swapped if the screen crosses the breakpoint. */
-  const phone = window.matchMedia('(max-width: 767px) and (orientation: portrait)')
+  /* Portrait screens (phones, and tablets held upright) get the 9:16 film, everything else the
+     16:9 one, so cover never trims the captions much. Chosen here rather than with
+     <source media>, and swapped when the screen rotates or is resized across the line. */
+  const phone = window.matchMedia('(orientation: portrait)')
   const useSource = () => {
     const kind = phone.matches ? 'mobile' : 'desktop'
     const src = heroVideo.dataset[`src${kind === 'mobile' ? 'Mobile' : 'Desktop'}`]
@@ -159,3 +160,13 @@ document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
   set(false)
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'))
 })
+
+/* Homepage: the nav is clear over the film and turns solid once the page scrolls past it. */
+const homeHeader = document.querySelector('.home .site-header')
+if (homeHeader) {
+  const onScroll = () =>
+    homeHeader.classList.toggle('is-scrolled', window.scrollY > window.innerHeight - homeHeader.offsetHeight)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  onScroll()
+}

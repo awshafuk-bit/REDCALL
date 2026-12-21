@@ -170,55 +170,102 @@
     </header>
 
     <main id="main">
-      <!-- Hero: the film is the centrepiece and carries its own captions, so no text is laid
-           over it. main.js picks the 16:9 or 9:16 file with matchMedia and sets the poster. -->
+      <!-- Hero: the film fills the first screen, Netflix-style, with the nav laid over its top.
+           It carries its own captions, so nothing else sits on it except the sound icon, a small
+           scroll cue on larger screens and, on phones, the button in the film's empty bottom strip.
+           main.js picks the 9:16 file for portrait screens and the 16:9 file for the rest. -->
       <section class="hero" aria-label="RedCall film">
         <h1 class="sr-only">RedCall: Workplace Emergency Alerts &amp; Response Coordination</h1>
-        <div class="hero-media">
-          <div class="hero-frame">
-            <video
-              data-hero-video
-              data-src-desktop="/media/redcall-film-desktop.mp4"
-              data-poster-desktop="/media/redcall-film-desktop-poster.jpg"
-              data-src-mobile="/media/redcall-film-mobile.mp4"
-              data-poster-mobile="/media/redcall-film-mobile-poster.jpg"
-              class="hero-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="RedCall film: one alert reaches the whole team, and you can see who still needs help."
-            ></video>
-            <button type="button" data-hero-sound class="sound-toggle" aria-label="Turn sound on" hidden>
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke-linejoin="round"/>
-                <g class="icon-off"><path d="m16 9 6 6m0-6-6 6"/></g>
-                <g class="icon-on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g>
-              </svg>
-            </button>
-          </div>
+        <div class="hero-frame">
+          <video
+            data-hero-video
+            data-src-desktop="/media/redcall-film-desktop.mp4"
+            data-poster-desktop="/media/redcall-film-desktop-poster.jpg"
+            data-src-mobile="/media/redcall-film-mobile.mp4"
+            data-poster-mobile="/media/redcall-film-mobile-poster.jpg"
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="RedCall film: one alert reaches the whole team, and you can see who still needs help."
+          ></video>
+          <button type="button" data-hero-sound class="sound-toggle" aria-label="Turn sound on" hidden>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke-linejoin="round"/>
+              <g class="icon-off"><path d="m16 9 6 6m0-6-6 6"/></g>
+              <g class="icon-on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g>
+            </svg>
+          </button>
           <div class="hero-cta">
             <a href="/about#demo" class="btn-demo">Request a demo</a>
           </div>
+          <a href="#what-it-is" class="scroll-cue" aria-label="Scroll to read more">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
         </div>
-        <p class="hero-note"><strong>Emergency response for every workplace.</strong> See RedCall on your own team in a 15-minute demo.</p>
       </section>
 
-      <section class="statement">
+      <section id="what-it-is" class="statement">
         <div class="container-page">
           <h2 class="display reveal">When it matters, everyone&nbsp;matters.</h2>
           <p class="lead reveal">
-            Emergency response for every workplace. One alert reaches the whole team, and you can see who still needs help.
+            RedCall is an emergency alert app for workplaces. Anyone on your team can raise an alert in three taps. Everyone gets it at once, and you see straight away who is safe and who still needs help.
           </p>
         </div>
       </section>
 
-      <section class="lines" aria-label="What RedCall does">
+      <section class="home-section">
         <div class="container-page">
-          <p class="line reveal">Loud or silent. <span>Instantly.</span></p>
-          <p class="line reveal">One alert. <span>Everyone moves.</span></p>
-          <p class="line reveal">Live check-ins. <span>No one missed.</span></p>
+          <h2 class="section-title reveal">Group chats get buried. Fire bells can't&nbsp;talk.</h2>
+          <p class="lead reveal">
+            In an emergency, a message thread scrolls away, a phone tree takes minutes, and an alarm can't tell people what is happening or what to do. RedCall is built for that moment only.
+          </p>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="how-title">
+        <div class="container-page">
+          <h2 id="how-title" class="section-title reveal">How it works</h2>
+          <ol class="home-steps">
+            <li class="reveal">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3><span class="sr-only">Step 1: </span>Raise it.</h3>
+              <p>Three taps on the alert button, then choose what is happening: fire, medical, armed threat, lockdown and more.</p>
+            </li>
+            <li class="reveal">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3><span class="sr-only">Step 2: </span>Everyone knows.</h3>
+              <p>Every phone on the team alerts at the same moment. Loud when people need to move. Silent when noise could put them at risk, with a text message as backup.</p>
+            </li>
+            <li class="reveal">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3><span class="sr-only">Step 3: </span>See who needs help.</h3>
+              <p>People mark themselves safe or not safe. Managers see the list live and can send updates to everyone.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="built-title">
+        <div class="container-page">
+          <h2 id="built-title" class="section-title reveal">Built for the real thing</h2>
+          <ul class="home-facts">
+            <li class="reveal"><h3>Works on silent.</h3><p>Alerts break through silent mode once staff allow it.</p></li>
+            <li class="reveal"><h3>Mistakes are easy to undo.</h3><p>An accidental alert can be cancelled straight away.</p></li>
+            <li class="reveal"><h3>Practise with drills.</h3><p>Run a drill that is clearly marked as one.</p></li>
+            <li class="reveal"><h3>A report every time.</h3><p>A PDF incident report goes to your inbox when an alert ends.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="container-page">
+          <h2 class="section-title reveal">For every team that works on&nbsp;site.</h2>
+          <p class="lead reveal">
+            Hotels, hospitality, retail, offices, healthcare, warehouses. If your people work together in one place, RedCall keeps them connected when it counts.
+          </p>
         </div>
       </section>
 
@@ -227,6 +274,7 @@
           <p class="reveal">
             <a href="/security" class="trust-link">Private by design. RedCall never tracks where your people are.<span aria-hidden="true"> &rarr;</span></a>
           </p>
+          <p class="honest-note reveal">RedCall supports your emergency plan. It does not replace calling 000 or your building's alarm system.</p>
         </div>
       </section>
 
