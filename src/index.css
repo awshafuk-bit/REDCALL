@@ -1,14 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Classic serif typography, served from the system so the site makes no
-     third-party font requests. */
-  --font-sans: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Baskerville,
-    'Century Schoolbook', Georgia, 'Times New Roman', Times, serif;
+  /* One type family for the whole site: Inter, the face the homepage and the film's wordmark use. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --color-ink: #f4f4f5;
   --color-ink-soft: #a1a1aa;
-  --color-paper: #0a0a0a;
-  --color-paper-tint: #0a0a0a;
+  --color-paper: #000000;
+  --color-paper-tint: #000000;
   --color-surface: #111113;
   --color-line: #27272a;
   --color-brand: #9f1d1d;
@@ -23,7 +21,7 @@
 /* Design tokens as plain CSS variables on :root. Near-black page, off-white text, one red accent.
    The red is the brand red the site already used for its buttons. */
 :root {
-  --bg: #0a0a0a;
+  --bg: #000000;
   --text: #f4f4f5;
   --text-soft: #a1a1aa;
   --line: #27272a;
@@ -45,12 +43,18 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2,
 h3 {
   font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 /* Visible, high-contrast focus ring for keyboard navigation */
@@ -87,29 +91,28 @@ summary:focus-visible {
     @apply mx-auto w-full px-6 sm:px-8 lg:px-12 xl:px-20 2xl:px-28;
   }
 
-  /* Flat surfaces: solid fills and hairline edges. No gradients, blur or shadows. */
+  /* Flat surfaces: a quiet fill, no outlines. */
   .panel {
-    border-radius: 0.75rem;
+    border-radius: 1rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-line);
-  }
-  .band {
-    border-top: 1px solid var(--color-line);
-  }
-  .site-header {
-    background: var(--color-paper);
-    border-bottom: 1px solid var(--color-line);
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--color-brand-dark)];
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold text-white;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
   }
   .btn-quiet {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-7 py-3 text-sm font-semibold tracking-wide text-[var(--color-ink)] transition-colors duration-200;
-    border: 1px solid #3f3f46;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-sm font-semibold text-[var(--color-ink)];
+    background: rgb(255 255 255 / 0.08);
+    transition: background-color 0.2s ease;
   }
   .btn-quiet:hover {
-    border-color: var(--color-ink-soft);
+    background: rgb(255 255 255 / 0.16);
   }
   /* Safety notice: kept prominent. */
   .callout {
@@ -127,10 +130,10 @@ summary:focus-visible {
     @apply text-[var(--color-ink)];
   }
   .social-link {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-[var(--color-ink-soft)] transition-colors duration-200 hover:border-white/30 hover:text-[var(--color-ink)];
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-ink-soft)] transition-colors duration-200 hover:text-[var(--color-ink)];
   }
   .footer-link {
-    @apply text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-ink)] hover:underline;
+    @apply text-sm text-[var(--color-ink-soft)] transition-colors duration-150 hover:text-[var(--color-ink)];
   }
 
   /* Oversized initial for the owning entity name. line-height:0 keeps it from
@@ -193,255 +196,196 @@ summary:focus-visible {
   }
 }
 
-/* ------------------------------------------------------------------
-   Homepage only (body.home). The other pages move to this look later.
-   ------------------------------------------------------------------ */
+
+/* ==================================================================
+   Design system (shared by every page)
+   Black page, white type, the brand red only for emphasis and the main button.
+   No hairlines, brackets, outlined boxes or tiny labels: spacing does the work.
+   ================================================================== */
+
+/* Brand reds are unchanged from before this redesign: the homepage keeps its own value. */
 body.home {
   --color-brand: #e11d2e;
   --color-brand-dark: #bd1826;
   --color-brand-text: #ff6b76;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  font-family: var(--font-sans);
-  line-height: 1.6;
 }
 
-.home h1,
-.home h2,
-.home h3 {
-  letter-spacing: -0.02em;
-}
-
-/* Small bracketed section label: muted text, red brackets. */
-.home .section-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-.home .section-label::before,
-.home .section-label::after {
-  color: var(--color-brand);
-}
-.home .section-label::before {
-  content: '[ ';
-}
-.home .section-label::after {
-  content: ' ]';
-}
-
-/* One page edge shared by the header, billboard, homepage sections and footer. */
 :root {
-  --edge: clamp(0.75rem, 2.4vw, 2.75rem);
+  --edge: clamp(1.25rem, 4vw, 4rem);
   --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .container-page {
-  padding-inline: max(var(--edge), 1rem);
-}
-.site-header {
-  border-bottom: 0;
-}
-.site-header > .container-page {
-  min-height: var(--header-h);
-  padding-block: 0.625rem;
-}
-/* Streaming-style bar: links beside the logo as pills, the action at the far right. */
-@media (min-width: 1024px) {
-  .site-header nav[aria-label='Primary'] {
-    flex: 1;
-    gap: 0.25rem;
-    margin-left: 2rem;
-  }
-  .site-header nav[aria-label='Primary'] .nav-link {
-    border-radius: 9999px;
-    padding: 0.5rem 1rem;
-  }
-  .site-header nav[aria-label='Primary'] .nav-link:hover {
-    background: rgb(255 255 255 / 0.08);
-  }
-  .site-header nav[aria-label='Primary'] .nav-link[aria-current='page'] {
-    background: rgb(255 255 255 / 0.14);
-    color: #fff;
-  }
-  .site-header nav[aria-label='Primary'] .btn-primary {
-    margin-left: auto;
-  }
+  padding-inline: var(--edge);
 }
 
-/* Billboard: a rounded frame that fills the screen under the header. The height is kept
-   between 16:9 and 2.2:1 so the film is never trimmed enough to lose its words. */
-.billboard {
-  padding: 0 var(--edge);
+/* ---- Header ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-paper);
 }
-.billboard-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: #000;
-  height: clamp(
-    calc((100vw - 2 * var(--edge)) / 2.2),
-    calc(100svh - var(--header-h) - var(--edge)),
-    calc((100vw - 2 * var(--edge)) * 0.5625)
-  );
-}
-.home .hero-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Trim more from the top: the film's captions sit low in the frame. */
-  object-position: 50% 68%;
-}
-.billboard-actions {
-  position: absolute;
-  left: 2.5rem;
-  bottom: 2rem;
-  z-index: 1;
+.header-bar {
   display: flex;
-  gap: 0.75rem;
+  height: var(--header-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
 }
-.pill {
+.wordmark {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  padding: 0 1.5rem;
-  font-size: 0.9375rem;
+  gap: 0.625rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  white-space: nowrap;
-}
-.pill-light {
-  background: #fff;
-  color: #0a0a0a;
-}
-.pill-light:hover {
-  background: #d9d9dc;
-}
-.pill-glass {
-  background: rgb(110 110 118 / 0.55);
+  letter-spacing: -0.02em;
   color: #fff;
 }
-.pill-glass:hover {
-  background: rgb(110 110 118 / 0.8);
+.wordmark img {
+  width: 28px;
+  height: 28px;
 }
-.billboard-controls {
-  position: absolute;
-  right: 1.25rem;
-  top: 1.25rem;
-  z-index: 1;
-  display: flex;
-  gap: 0.5rem;
+.primary-nav {
+  flex: 1;
+  align-items: center;
+  gap: 0.25rem;
 }
-/* Narrower screens: the buttons go under the frame so they never cover the captions. */
-@media (max-width: 1099px) {
-  .billboard-frame {
-    height: auto;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: none;
-  }
-  .home .hero-video {
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 0.75rem;
-    background: #000;
-  }
-  .billboard-actions {
-    position: static;
-    justify-content: center;
-    padding: 0.75rem 0 2.5rem;
-  }
-  .billboard-controls {
-    position: static;
-    justify-content: flex-end;
-    padding-top: 0.5rem;
-  }
-  .billboard-frame {
-    display: flex;
-    flex-direction: column;
-  }
-  .billboard-controls {
-    order: 1;
-  }
-  .billboard-actions {
-    order: 2;
-  }
-}
-@media (max-width: 639px) {
-  .home .hero-video {
-    aspect-ratio: 4 / 3;
-  }
-  .billboard-actions .pill {
-    flex: 1;
-  }
-}
-.round-btn {
+.primary-nav .nav-link {
   display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.primary-nav .nav-link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.06);
+}
+.primary-nav .nav-link[aria-current='page'] {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+.btn-nav {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  margin-left: auto;
+  border-radius: 9999px;
+  padding: 0 1.125rem;
+  background: var(--color-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.btn-nav:hover {
+  background: var(--color-brand-dark);
+}
+/* Unlayered rules beat Tailwind utilities, so display is set only where the toggle shows. */
+@media (max-width: 1023px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+.nav-toggle {
   height: 2.75rem;
   width: 2.75rem;
   align-items: center;
   justify-content: center;
+  margin-right: -0.625rem;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(20 20 20 / 0.6);
   color: #fff;
 }
-.round-btn:hover {
-  border-color: #fff;
-  background: rgb(255 255 255 / 0.15);
+.nav-toggle:hover {
+  background: rgb(255 255 255 / 0.08);
 }
-.round-btn[hidden] {
-  display: none;
+.mobile-nav {
+  padding: 0.5rem var(--edge) 1.5rem;
+  background: var(--color-paper);
+}
+.mobile-nav .nav-link {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 500;
 }
 
-/* Footer and store badges, shared by every page. */
+/* ---- Buttons ---- */
+.btn-demo {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0 2rem;
+  background: var(--color-brand);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgb(225 29 46 / 0.55);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+.btn-demo:hover {
+  background: var(--color-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px -10px rgb(225 29 46 / 0.7);
+}
+.btn-demo:active {
+  transform: translateY(0);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+/* ---- Footer ---- */
 .site-footer {
-  background: #1f1f21;
+  background: var(--color-paper);
 }
 .footer-inner {
-  padding: 2.5rem max(var(--edge), 1rem);
+  padding: 4rem var(--edge) 2.5rem;
 }
 .footer-heading {
   font-family: inherit;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
   color: #fff;
 }
-.footer-cta {
+/* Store links: small and discreet. Inline SVG marks, not official badge artwork. */
+.store-badge {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  border: 2px solid #fff;
-  border-radius: 0.5rem;
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #fff;
-}
-.footer-cta:hover {
-  background: #fff;
-  color: #111;
-}
-.store-badge {
-  display: inline-flex;
-  min-height: 3rem;
-  min-width: 10.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  border: 1px solid #8a8a90;
-  border-radius: 0.5rem;
-  background: #000;
-  padding: 0.4rem 1rem;
-  color: #fff;
-  line-height: 1.15;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 0.875rem 0 0.75rem;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--color-ink-soft);
+  line-height: 1.1;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 .store-badge:hover {
-  border-color: #fff;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+.store-badge svg {
+  width: 18px;
+  height: 18px;
 }
 .store-badge span {
   display: flex;
@@ -452,19 +396,19 @@ body.home {
   font-size: 0.625rem;
 }
 .store-badge strong {
-  font-size: 1.0625rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
-/* Fade and rise on scroll. JavaScript adds .will-reveal only to blocks below the screen, and
-   only when motion is allowed, so otherwise the content is simply visible. */
+/* ---- Motion: fade and rise on scroll. JavaScript adds .will-reveal only to blocks below the
+   screen and only when motion is allowed, so otherwise everything is simply visible. ---- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal.will-reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px);
     transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
   }
   .reveal.will-reveal.is-visible {
     opacity: 1;
@@ -472,130 +416,189 @@ body.home {
   }
 }
 
-/* ---- Glass: see-through, blurred surfaces with a fine bright edge ---- */
-.site-header {
-  background: rgb(10 10 10 / 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+/* ==================================================================
+   Homepage
+   ================================================================== */
+
+/* ---- Hero, PC and tablet: the 16:9 film on black, as large as fits with the button still
+   in view. Nothing sits on the film except the small sound icon in its corner. ---- */
+.hero {
+  --cta-block: 7.5rem;
+  --film-h: min(56.25vw, 88svh, calc(100svh - var(--header-h) - var(--cta-block)));
+  background: #000;
 }
-/* The blur must not trap the phone menu, which needs a solid backing to stay readable. */
-.site-header [data-nav-menu] {
-  background: rgb(10 10 10 / 0.92);
+.hero-media {
+  position: relative;
 }
-.site-header .btn-primary,
-.billboard .pill,
-.billboard .round-btn,
-.home .site-header nav[aria-label='Primary'] .nav-link[aria-current='page'] {
-  border: 1px solid rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    0 6px 20px rgb(0 0 0 / 0.25);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+.hero-frame {
+  position: relative;
+  width: min(100%, calc(var(--film-h) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  background: #000;
 }
-.site-header .btn-primary {
-  border-radius: 9999px;
+.hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
 }
-.site-header .btn-primary:hover,
-.billboard .pill:hover,
-.billboard .round-btn:hover {
-  background: rgb(255 255 255 / 0.24);
-  border-color: rgb(255 255 255 / 0.5);
+.hero-cta {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.25rem;
 }
-/* The main action keeps a tint of the brand red through the glass. */
-.site-header .btn-primary,
-.billboard .pill-light {
-  background: rgb(225 29 46 / 0.78);
-}
-.site-header .btn-primary:hover,
-.billboard .pill-light:hover {
-  background: rgb(225 29 46 / 0.92);
+.hero-note {
+  margin: 0.875rem auto 0;
+  padding: 0 var(--edge);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
 }
 
-/* Homepage on wide screens: the film runs up behind a clear header. */
-@media (min-width: 1100px) {
-  .home .billboard {
-    margin-top: -5.5rem;
-    padding-top: 0.75rem;
-  }
-  .home .billboard-frame {
-    height: clamp(
-      calc((100vw - 2 * var(--edge)) / 2.2),
-      calc(100svh - 1.5rem),
-      calc((100vw - 2 * var(--edge)) * 0.5625)
-    );
-  }
+/* Sound: a bare speaker icon with a soft shadow, bottom right of the film. */
+.sound-toggle {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #fff;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.7)) drop-shadow(0 0 10px rgb(0 0 0 / 0.45));
+  transition: opacity 0.2s ease;
+}
+.sound-toggle:hover {
+  opacity: 1;
+}
+.sound-toggle[hidden] {
+  display: none;
+}
+.sound-toggle .icon-on,
+.sound-toggle .icon-off {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s var(--ease-out);
+  transform-origin: 16px 12px;
+}
+.sound-toggle[data-muted='true'] .icon-on,
+.sound-toggle[data-muted='false'] .icon-off {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* ---- Hero, phones in portrait: the 9:16 film fills the screen edge to edge. The film keeps
+   its bottom strip empty, so the button floats there. ---- */
+@media (max-width: 767px) and (orientation: portrait) {
   .home .site-header {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    transition: background-color 0.25s;
-  }
-  .home .site-header > .container-page {
-    height: 5.5rem;
-    padding-block: 0;
-    padding-inline: calc(var(--edge) + 1.25rem);
-  }
-  /* A soft shade so the header stays readable over bright frames. */
-  .home .billboard-frame::before {
-    content: '';
     position: absolute;
     inset: 0 0 auto;
-    z-index: 1;
-    height: 7rem;
-    background: linear-gradient(rgb(0 0 0 / 0.55), transparent);
-    pointer-events: none;
+    background: linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
   }
-  .home .site-header.is-scrolled {
-    background: rgb(10 10 10 / 0.55);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
+  .home .site-header:has([data-open='true']) {
+    background: var(--color-paper);
   }
-  .home .billboard-controls {
-    top: 5.5rem;
+  .home .mobile-nav {
+    min-height: calc(100svh - var(--header-h));
+  }
+  .hero-frame {
+    width: 100%;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+  .hero-video {
+    object-fit: cover;
+  }
+  /* Wider than 9:16 (rare in portrait): show the whole film rather than trim its captions. */
+  @media (min-aspect-ratio: 9/16) {
+    .hero-video {
+      object-fit: contain;
+    }
+  }
+  .hero-cta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* Centred in the bottom 8% of the film, lifted clear of the home bar. */
+    bottom: max(calc(4svh - 1.5rem), env(safe-area-inset-bottom));
     z-index: 2;
+    padding: 0;
+  }
+  .hero-cta .btn-demo {
+    min-height: 3rem;
+    padding: 0 1.75rem;
+  }
+  .sound-toggle {
+    right: 0.75rem;
+    bottom: max(calc(4svh - 1.375rem), env(safe-area-inset-bottom));
+  }
+  .hero-note {
+    margin-top: 1.5rem;
   }
 }
 
-/* ---- Phones: one tall card. The film sits in the middle, the controls inside its corners. */
-@media (max-width: 639px) {
-  .billboard {
-    padding: 0 0.75rem 2rem;
-  }
-  .billboard-frame {
-    height: clamp(25rem, calc(100svh - 7.5rem), 36rem);
-    justify-content: center;
-    overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: 1.25rem;
-    background: #000;
-  }
-  .home .hero-video {
-    border-radius: 0;
-    transition: transform 0.8s ease;
-  }
-  /* The end card sits in the middle of the film, so it can be enlarged without losing words. */
-  .home .hero-video.on-end-card {
-    transform: scale(1.4);
-  }
-  .billboard-controls {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    padding: 0;
-  }
-  .billboard-actions {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    z-index: 1;
-    padding: 0;
-  }
-  .billboard-actions .pill {
-    min-height: 3rem;
-    padding: 0 0.75rem;
-  }
+/* ---- Editorial content ---- */
+.display {
+  font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #fff;
+  max-width: 14ch;
+}
+.statement {
+  padding: clamp(7rem, 16vw, 13rem) 0 clamp(4rem, 9vw, 8rem);
+}
+.lead {
+  margin-top: 2rem;
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+.lines {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+.line {
+  font-size: clamp(2.125rem, 5.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.line + .line {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+.line span {
+  color: var(--color-ink-soft);
+}
+.trust {
+  padding: clamp(4rem, 9vw, 8rem) 0;
+}
+.trust-link {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+.trust-link:hover {
+  text-decoration-color: var(--color-brand);
+}
+.trust-link span {
+  color: var(--color-brand-text);
+}
+.invite {
+  padding: clamp(4rem, 9vw, 8rem) 0 clamp(6rem, 12vw, 10rem);
+}
+.invite .btn-demo {
+  margin-top: 2.5rem;
 }

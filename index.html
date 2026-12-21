@@ -116,29 +116,29 @@
     <a href="#main" class="skip-link">Skip to main content</a>
 
 
-    <header class="site-header sticky top-0 z-40">
-      <div class="container-page flex items-center justify-between py-6">
+    <header class="site-header">
+      <div class="container-page header-bar">
         <a
           href="/"
-          class="flex min-h-11 items-center gap-3 text-2xl font-semibold tracking-wide text-[var(--color-ink)]"
+          class="wordmark"
         >
           <img src="/favicon.svg" alt="" width="32" height="32" />
           RedCall
         </a>
-        <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex xl:gap-10">
+        <nav aria-label="Primary" class="primary-nav hidden lg:flex">
           <a href="/" class="nav-link" aria-current="page">Home</a>
           <a href="/how-it-works" class="nav-link">How It Works</a>
           <a href="/security" class="nav-link">Security</a>
           <a href="/faq" class="nav-link">FAQ</a>
           <a href="/about" class="nav-link">About</a>
-          <a href="/about#demo" class="btn-primary">Book a demo</a>
+          <a href="/about#demo" class="btn-nav">Request a demo</a>
         </nav>
         <button
           type="button"
           data-nav-toggle
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class="inline-flex items-center justify-center rounded-lg border border-white/15 p-3 lg:hidden"
+          class="nav-toggle lg:hidden"
         >
           <span class="sr-only">Open menu</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -156,7 +156,7 @@
         data-nav-menu
         data-open="false"
         aria-label="Mobile"
-        class="border-t border-white/10 px-6 py-4 data-[open=false]:hidden lg:hidden"
+        class="mobile-nav data-[open=false]:hidden lg:hidden"
       >
         <ul class="flex flex-col gap-2">
           <li><a href="/" class="nav-link block py-1.5" aria-current="page">Home</a></li>
@@ -164,149 +164,82 @@
           <li><a href="/security" class="nav-link block py-1.5">Security</a></li>
           <li><a href="/faq" class="nav-link block py-1.5">FAQ</a></li>
           <li><a href="/about" class="nav-link block py-1.5">About</a></li>
-          <li><a href="/about#demo" class="btn-primary w-full">Book a demo</a></li>
+          <li class="pt-3"><a href="/about#demo" class="btn-demo w-full">Request a demo</a></li>
         </ul>
       </nav>
     </header>
 
     <main id="main">
-      <!-- Full-width billboard. The video carries its own headline, so nothing is laid over the
-           middle of it; the buttons and round controls sit in its corners. It plays once
-           and stops on the end card at data-hold-at, before the file fades to black. -->
-      <section class="billboard">
+      <!-- Hero: the film is the centrepiece and carries its own captions, so no text is laid
+           over it. main.js picks the 16:9 or 9:16 file with matchMedia and sets the poster. -->
+      <section class="hero" aria-label="RedCall film">
         <h1 class="sr-only">RedCall: Workplace Emergency Alerts &amp; Response Coordination</h1>
-        <div class="billboard-frame">
-          <video
-            data-hero-video
-            data-hold-at="28"
-            class="hero-video"
-            src="/redcall-film.mp4"
-            poster="/redcall-film-poster.jpg"
-            autoplay
-            muted
-            playsinline
-            preload="auto"
-            aria-label="RedCall introduction video"
-          ></video>
-          <div class="billboard-actions">
-            <a href="/about#demo" class="pill pill-light">Book a demo</a>
-            <a href="/how-it-works" class="pill pill-glass">How it works</a>
+        <div class="hero-media">
+          <div class="hero-frame">
+            <video
+              data-hero-video
+              data-src-desktop="/media/redcall-film-desktop.mp4"
+              data-poster-desktop="/media/redcall-film-desktop-poster.jpg"
+              data-src-mobile="/media/redcall-film-mobile.mp4"
+              data-poster-mobile="/media/redcall-film-mobile-poster.jpg"
+              class="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="RedCall film: one alert reaches the whole team, and you can see who still needs help."
+            ></video>
+            <button type="button" data-hero-sound class="sound-toggle" aria-label="Turn sound on" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke-linejoin="round"/>
+                <g class="icon-off"><path d="m16 9 6 6m0-6-6 6"/></g>
+                <g class="icon-on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g>
+              </svg>
+            </button>
           </div>
-          <div class="billboard-controls">
-            <button type="button" data-hero-sound class="round-btn" aria-label="Turn sound on" hidden>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5 6 9H3v6h3l5 4z"/>
-                <path data-icon="muted" d="m16 9 6 6m0-6-6 6"/>
-                <path data-icon="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" hidden/>
-              </svg>
-            </button>
-            <button type="button" data-hero-replay class="round-btn" aria-label="Replay video" hidden>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-              </svg>
-            </button>
+          <div class="hero-cta">
+            <a href="/about#demo" class="btn-demo">Request a demo</a>
           </div>
         </div>
+        <p class="hero-note">See RedCall on your own team in a 15-minute demo.</p>
       </section>
 
-      <!-- Illustration only, and labelled as one. -->
-      <section class="border-t border-[var(--color-line)]">
-        <div
-          class="container-page reveal flex flex-col items-center gap-4 py-10 text-center sm:flex-row sm:justify-center"
-        >
-          <span
-            class="rounded-full border border-[var(--color-line)] px-3 py-1 text-[0.6875rem] font-semibold tracking-[0.18em] text-[var(--color-ink-soft)] uppercase"
-            >Example</span
-          >
-          <p class="font-mono text-sm tracking-wide text-[var(--color-ink)] sm:text-base">
-            Alert raised <span class="text-[var(--color-brand)]" aria-hidden="true">&rarr;</span>
-            Team notified <span class="text-[var(--color-brand)]" aria-hidden="true">&rarr;</span>
-            12 of 14 safe
+      <section class="statement">
+        <div class="container-page">
+          <h2 class="display reveal">When it matters, everyone&nbsp;matters.</h2>
+          <p class="lead reveal">
+            Emergency response for every workplace. One alert reaches the whole team, and you can see who still needs help.
           </p>
         </div>
       </section>
 
-      <section class="border-t border-[var(--color-line)]">
-        <div class="container-page reveal py-24 sm:py-32">
-          <p class="section-label">how it works</p>
-          <h2 class="sr-only">How RedCall works</h2>
-          <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
-            <div class="border-t border-[var(--color-line)] pt-8">
-              <h3 class="text-2xl font-semibold leading-tight text-[var(--color-ink)]">One alert reaches the team.</h3>
-              <p class="mt-4 text-base text-[var(--color-ink-soft)]">
-                No hunting for the right person, no relayed messages. Everyone on the team gets the alert at once, and people recorded as on site get the loud one.
-              </p>
-            </div>
-            <div class="border-t border-[var(--color-line)] pt-8">
-              <h3 class="text-2xl font-semibold leading-tight text-[var(--color-ink)]">Know who has answered.</h3>
-              <p class="mt-4 text-base text-[var(--color-ink-soft)]">
-                Silence isn't treated as safety. Managers see who has replied and who hasn't, and reminders go to anyone who hasn't.
-              </p>
-            </div>
-            <div class="border-t border-[var(--color-line)] pt-8">
-              <h3 class="text-2xl font-semibold leading-tight text-[var(--color-ink)]">Every incident, documented.</h3>
-              <p class="mt-4 text-base text-[var(--color-ink-soft)]">
-                What happened, who responded and how long it took, recorded automatically. A PDF report is emailed to the workplace after the incident ends.
-              </p>
-            </div>
-          </div>
+      <section class="lines" aria-label="What RedCall does">
+        <div class="container-page">
+          <p class="line reveal">Loud or silent. <span>Instantly.</span></p>
+          <p class="line reveal">One alert. <span>Everyone moves.</span></p>
+          <p class="line reveal">Live check-ins. <span>No one missed.</span></p>
         </div>
       </section>
 
-      <section class="border-t border-[var(--color-line)]">
-        <div class="container-page reveal py-24 sm:py-32">
-          <p class="section-label">built for</p>
-          <h2 class="mt-8 max-w-5xl text-4xl font-bold leading-tight text-[var(--color-ink)] sm:text-5xl">
-            Hotels &middot; Schools &middot; Aged care &middot; Warehouses &middot; Clinics &middot;
-            <span class="text-[var(--color-ink-soft)]">and any workplace with people.</span>
-          </h2>
-          <p class="mt-8 max-w-2xl text-lg text-[var(--color-ink-soft)]">
-            Built in Melbourne for workplaces across Australia and New Zealand.
+      <section class="trust">
+        <div class="container-page">
+          <p class="reveal">
+            <a href="/security" class="trust-link">Private by design. RedCall never tracks where your people are.<span aria-hidden="true"> &rarr;</span></a>
           </p>
         </div>
       </section>
 
-      <section class="border-t border-[var(--color-line)]">
-        <div class="container-page reveal py-24 sm:py-32">
-          <p class="section-label">privacy</p>
-          <h2 class="mt-8 text-4xl font-bold leading-tight text-[var(--color-ink)] sm:text-5xl">Private by design.</h2>
-          <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-7">
-              <h3 class="text-lg font-semibold text-[var(--color-ink)]">Sign-in</h3>
-              <p class="mt-3 text-base text-[var(--color-ink-soft)]">
-                Staff sign in with their mobile number and a code sent by text message. Managers use a code sent to their email, then a code from an authenticator app.
-              </p>
-            </div>
-            <div class="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-7">
-              <h3 class="text-lg font-semibold text-[var(--color-ink)]">Where data is stored</h3>
-              <p class="mt-3 text-base text-[var(--color-ink-soft)]">
-                Our database is Supabase, hosted in Singapore. Some providers that send notifications, text messages and emails operate in the United States and other countries.
-              </p>
-            </div>
-            <div class="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-7">
-              <h3 class="text-lg font-semibold text-[var(--color-ink)]">Who can see what</h3>
-              <p class="mt-3 text-base text-[var(--color-ink-soft)]">
-                Managers see On site, Off site or Unknown, never coordinates. Your location never leaves your phone.
-              </p>
-            </div>
-            <div class="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-7">
-              <h3 class="text-lg font-semibold text-[var(--color-ink)]">Report a problem</h3>
-              <p class="mt-3 text-base text-[var(--color-ink-soft)]">
-                Email <a href="mailto:info@redcall.com.au" class="text-[var(--color-ink)] underline underline-offset-4">info@redcall.com.au</a> with your phone model, the app version and what happened.
-              </p>
-            </div>
-          </div>
+      <section class="invite">
+        <div class="container-page reveal">
+          <h2 class="display">See it on your own team.</h2>
+          <a href="/about#demo" class="btn-demo">Request a demo</a>
         </div>
       </section>
-
     </main>
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="flex flex-col items-start gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-center">
-          <p class="text-base font-semibold text-white">Bring RedCall to your workplace.</p>
-          <a href="/about#demo" class="footer-cta">Book a demo</a>
-        </div>
 
         <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
           <div>
@@ -381,7 +314,7 @@
         <p class="mt-10 text-xs text-[var(--color-ink-soft)]">
           In an emergency, call 000 first. RedCall does not replace emergency services.
         </p>
-        <div class="mt-4 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
+        <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
           <ul class="flex flex-wrap gap-x-6">
             <li><a href="/terms" class="footer-link">Terms of Service</a></li>

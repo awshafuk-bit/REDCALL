@@ -36,35 +36,41 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://redcall.com.au/og-image.png" />
     <title>Privacy Policy | RedCall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
 
 
-    <header class="site-header sticky top-0 z-40">
-      <div class="container-page flex items-center justify-between py-6">
+    <header class="site-header">
+      <div class="container-page header-bar">
         <a
           href="/"
-          class="flex min-h-11 items-center gap-3 text-2xl font-semibold tracking-wide text-[var(--color-ink)]"
+          class="wordmark"
         >
           <img src="/favicon.svg" alt="" width="32" height="32" />
           RedCall
         </a>
-        <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex xl:gap-10">
+        <nav aria-label="Primary" class="primary-nav hidden lg:flex">
           <a href="/" class="nav-link">Home</a>
           <a href="/how-it-works" class="nav-link">How It Works</a>
           <a href="/security" class="nav-link">Security</a>
           <a href="/faq" class="nav-link">FAQ</a>
           <a href="/about" class="nav-link">About</a>
-          <a href="/about#demo" class="btn-primary">Book a demo</a>
+          <a href="/about#demo" class="btn-nav">Request a demo</a>
         </nav>
         <button
           type="button"
           data-nav-toggle
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class="inline-flex items-center justify-center rounded-lg border border-white/15 p-3 lg:hidden"
+          class="nav-toggle lg:hidden"
         >
           <span class="sr-only">Open menu</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -82,7 +88,7 @@
         data-nav-menu
         data-open="false"
         aria-label="Mobile"
-        class="border-t border-white/10 px-6 py-4 data-[open=false]:hidden lg:hidden"
+        class="mobile-nav data-[open=false]:hidden lg:hidden"
       >
         <ul class="flex flex-col gap-2">
           <li><a href="/" class="nav-link block py-1.5">Home</a></li>
@@ -90,7 +96,7 @@
           <li><a href="/security" class="nav-link block py-1.5">Security</a></li>
           <li><a href="/faq" class="nav-link block py-1.5">FAQ</a></li>
           <li><a href="/about" class="nav-link block py-1.5">About</a></li>
-          <li><a href="/about#demo" class="btn-primary w-full">Book a demo</a></li>
+          <li class="pt-3"><a href="/about#demo" class="btn-demo w-full">Request a demo</a></li>
         </ul>
       </nav>
     </header>
@@ -176,10 +182,6 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="flex flex-col items-start gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-center">
-          <p class="text-base font-semibold text-white">Bring RedCall to your workplace.</p>
-          <a href="/about#demo" class="footer-cta">Book a demo</a>
-        </div>
 
         <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
           <div>
@@ -254,7 +256,7 @@
         <p class="mt-10 text-xs text-[var(--color-ink-soft)]">
           In an emergency, call 000 first. RedCall does not replace emergency services.
         </p>
-        <div class="mt-4 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
+        <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
           <ul class="flex flex-wrap gap-x-6">
             <li><a href="/terms" class="footer-link">Terms of Service</a></li>
