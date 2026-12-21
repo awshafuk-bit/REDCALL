@@ -98,21 +98,27 @@ if (heroVideo) {
 /* Sound: browsers only allow it to start by itself for some visitors. Try with sound, fall
    back to muted, and let the button turn it on or off. */
 const soundButton = document.querySelector('[data-hero-sound]')
-if (heroVideo && soundButton) {
-  const label = () => {
-    soundButton.textContent = heroVideo.muted ? 'Turn sound on' : 'Mute'
+const replayButton = document.querySelector('[data-hero-replay]')
+if (heroVideo && soundButton && replayButton) {
+  const restart = () => {
+    heroHeld = false
+    heroVideo.currentTime = 0
+    heroVideo.play()
   }
-  heroVideo.addEventListener('volumechange', label)
+  const showState = () => {
+    const muted = heroVideo.muted
+    soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute')
+    soundButton.querySelector('[data-icon="muted"]').toggleAttribute('hidden', !muted)
+    soundButton.querySelector('[data-icon="on"]').toggleAttribute('hidden', muted)
+  }
+  heroVideo.addEventListener('volumechange', showState)
   soundButton.addEventListener('click', () => {
     heroVideo.muted = !heroVideo.muted
-    if (heroVideo.muted) return
-    if (heroHeld || heroVideo.ended) {
-      heroHeld = false
-      heroVideo.currentTime = 0
-    }
-    heroVideo.play()
+    if (!heroVideo.muted && (heroHeld || heroVideo.ended)) restart()
   })
+  replayButton.addEventListener('click', restart)
   soundButton.hidden = false
+  replayButton.hidden = false
 
   if (!reducedMotion) {
     heroVideo.muted = false
@@ -121,6 +127,7 @@ if (heroVideo && soundButton) {
       heroVideo.play().catch(() => {})
     })
   }
+  showState()
 }
 
 if (heroVideo && reducedMotion) {
