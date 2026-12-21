@@ -171,7 +171,7 @@
 
     <main id="main">
       <!-- Full-width billboard. The video carries its own headline, so nothing is laid over the
-           middle of it; only the round sound and replay controls sit in its corner. It plays once
+           middle of it; the buttons and round controls sit in its corners. It plays once
            and stops on the end card at data-hold-at, before the file fades to black. -->
       <section class="billboard">
         <h1 class="sr-only">RedCall: Workplace Emergency Alerts &amp; Response Coordination</h1>
@@ -188,6 +188,10 @@
             preload="auto"
             aria-label="RedCall introduction video"
           ></video>
+          <div class="billboard-actions">
+            <a href="/about#demo" class="pill pill-light">Book a demo</a>
+            <a href="/how-it-works" class="pill pill-glass">How it works</a>
+          </div>
           <div class="billboard-controls">
             <button type="button" data-hero-sound class="round-btn" aria-label="Turn sound on" hidden>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -202,9 +206,6 @@
               </svg>
             </button>
           </div>
-        </div>
-        <div class="flex justify-center px-6 pt-4 pb-12">
-          <a href="/about#demo" class="btn-primary min-h-14 w-full sm:w-auto">Book a demo</a>
         </div>
       </section>
 

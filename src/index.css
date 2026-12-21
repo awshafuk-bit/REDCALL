@@ -230,58 +230,152 @@ body.home {
   content: ' ]';
 }
 
-/* Billboard video: edge to edge, black behind it, fading into the page at the very bottom. */
+/* One page edge shared by the header, billboard, homepage sections and footer. */
+:root {
+  --edge: clamp(0.75rem, 2.4vw, 2.75rem);
+  --header-h: 4.5rem;
+}
+.container-page {
+  padding-inline: max(var(--edge), 1rem);
+}
+.site-header {
+  border-bottom: 0;
+}
+.site-header > .container-page {
+  min-height: var(--header-h);
+  padding-block: 0.625rem;
+}
+/* Streaming-style bar: links beside the logo as pills, the action at the far right. */
+@media (min-width: 1024px) {
+  .site-header nav[aria-label='Primary'] {
+    flex: 1;
+    gap: 0.25rem;
+    margin-left: 2rem;
+  }
+  .site-header nav[aria-label='Primary'] .nav-link {
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+  }
+  .site-header nav[aria-label='Primary'] .nav-link:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .site-header nav[aria-label='Primary'] .nav-link[aria-current='page'] {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+  .site-header nav[aria-label='Primary'] .btn-primary {
+    margin-left: auto;
+  }
+}
+
+/* Billboard: a rounded frame that fills the screen under the header. The height is kept
+   between 16:9 and 2.2:1 so the film is never trimmed enough to lose its words. */
+.billboard {
+  padding: 0 var(--edge);
+}
 .billboard-frame {
   position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
   background: #000;
+  height: clamp(
+    calc((100vw - 2 * var(--edge)) / 2.2),
+    calc(100svh - var(--header-h) - var(--edge)),
+    calc((100vw - 2 * var(--edge)) * 0.5625)
+  );
 }
 .home .hero-video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(100svh - 6rem);
-  object-fit: contain;
-  background: #000;
+  height: 100%;
+  object-fit: cover;
+  /* Trim more from the top: the film's captions sit low in the frame. */
+  object-position: 50% 68%;
 }
-.billboard-frame::after {
-  content: '';
+.billboard-actions {
   position: absolute;
-  inset: auto 0 0;
-  height: 8%;
-  background: linear-gradient(to bottom, transparent, var(--color-paper));
-  pointer-events: none;
+  left: 2.5rem;
+  bottom: 2rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.75rem;
 }
-/* Phones: trim the empty sides of the film so it plays larger. 4:3 keeps all of its text. */
-@media (max-width: 639px) {
-  .home .hero-video {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
+.pill {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-light {
+  background: #fff;
+  color: #0a0a0a;
+}
+.pill-light:hover {
+  background: #d9d9dc;
+}
+.pill-glass {
+  background: rgb(110 110 118 / 0.55);
+  color: #fff;
+}
+.pill-glass:hover {
+  background: rgb(110 110 118 / 0.8);
 }
 .billboard-controls {
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
+  right: 1.25rem;
+  top: 1.25rem;
   z-index: 1;
   display: flex;
   gap: 0.5rem;
 }
-/* Phones: the film is small, so the controls sit under it and never cover its words. */
-@media (max-width: 639px) {
+/* Narrower screens: the buttons go under the frame so they never cover the captions. */
+@media (max-width: 1099px) {
+  .billboard-frame {
+    height: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .home .hero-video {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    background: #000;
+  }
+  .billboard-actions {
+    position: static;
+    justify-content: center;
+    padding: 0.75rem 0 2.5rem;
+  }
   .billboard-controls {
     position: static;
     justify-content: flex-end;
-    padding: 0.5rem 0.75rem 0;
-    background: var(--color-paper);
+    padding-top: 0.5rem;
   }
-  .billboard-frame::after {
-    content: none;
+  .billboard-frame {
+    display: flex;
+    flex-direction: column;
+  }
+  .billboard-controls {
+    order: 1;
+  }
+  .billboard-actions {
+    order: 2;
   }
 }
-@media (min-width: 640px) {
-  .billboard-controls {
-    right: 3rem;
-    bottom: 2rem;
+@media (max-width: 639px) {
+  .home .hero-video {
+    aspect-ratio: 4 / 3;
+  }
+  .billboard-actions .pill {
+    flex: 1;
   }
 }
 .round-btn {
@@ -308,9 +402,7 @@ body.home {
   background: #1f1f21;
 }
 .footer-inner {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 2.5rem max(var(--edge), 1rem);
 }
 .footer-heading {
   font-family: inherit;
