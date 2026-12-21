@@ -230,44 +230,136 @@ body.home {
   content: ' ]';
 }
 
-/* The whole frame is always visible: the video carries its own text, so it is never cropped. */
+/* Billboard video: edge to edge, black behind it, fading into the page at the very bottom. */
+.billboard-frame {
+  position: relative;
+  background: #000;
+}
 .home .hero-video {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: auto 16 / 9;
+  aspect-ratio: 16 / 9;
   max-height: calc(100svh - 6rem);
   object-fit: contain;
-  background: var(--color-paper);
+  background: #000;
 }
-
-.home .store-btn {
+.billboard-frame::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 8%;
+  background: linear-gradient(to bottom, transparent, var(--color-paper));
+  pointer-events: none;
+}
+/* Phones: trim the empty sides of the film so it plays larger. 4:3 keeps all of its text. */
+@media (max-width: 639px) {
+  .home .hero-video {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+.billboard-controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.5rem;
+}
+/* Phones: the film is small, so the controls sit under it and never cover its words. */
+@media (max-width: 639px) {
+  .billboard-controls {
+    position: static;
+    justify-content: flex-end;
+    padding: 0.5rem 0.75rem 0;
+    background: var(--color-paper);
+  }
+  .billboard-frame::after {
+    content: none;
+  }
+}
+@media (min-width: 640px) {
+  .billboard-controls {
+    right: 3rem;
+    bottom: 2rem;
+  }
+}
+.round-btn {
   display: inline-flex;
-  flex-direction: column;
+  height: 2.75rem;
+  width: 2.75rem;
   align-items: center;
   justify-content: center;
-  min-height: 3.5rem;
-  min-width: 11rem;
-  padding: 0.5rem 1.5rem;
-  border-radius: 0.75rem;
-  border: 1px solid #34343a;
-  background: #141416;
-  line-height: 1.25;
-  color: var(--color-ink);
-  transition:
-    border-color 0.2s,
-    background-color 0.2s;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  background: rgb(20 20 20 / 0.6);
+  color: #fff;
 }
-.home .store-btn:hover {
-  border-color: #71717a;
-  background: #1d1d21;
+.round-btn:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.15);
 }
-.home .store-btn small {
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: var(--color-ink-soft);
+.round-btn[hidden] {
+  display: none;
 }
-.home .store-btn strong {
+
+/* Footer and store badges, shared by every page. */
+.site-footer {
+  background: #1f1f21;
+}
+.footer-inner {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+.footer-heading {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #fff;
+}
+.footer-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 2px solid #fff;
+  border-radius: 0.5rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+}
+.footer-cta:hover {
+  background: #fff;
+  color: #111;
+}
+.store-badge {
+  display: inline-flex;
+  min-height: 3rem;
+  min-width: 10.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid #8a8a90;
+  border-radius: 0.5rem;
+  background: #000;
+  padding: 0.4rem 1rem;
+  color: #fff;
+  line-height: 1.15;
+}
+.store-badge:hover {
+  border-color: #fff;
+}
+.store-badge span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.store-badge small {
+  font-size: 0.625rem;
+}
+.store-badge strong {
   font-size: 1.0625rem;
   font-weight: 600;
 }
