@@ -163,3 +163,10 @@ if (siteHeader) {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 }
+
+/* Marks the closing card so small screens can enlarge it. Change the time with the film. */
+if (heroVideo) {
+  const markEndCard = () => heroVideo.classList.toggle('on-end-card', heroVideo.currentTime >= 24.5)
+  heroVideo.addEventListener('timeupdate', markEndCard)
+  heroVideo.addEventListener('seeked', markEndCard)
+}

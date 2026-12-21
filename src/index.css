@@ -558,3 +558,44 @@ body.home {
     z-index: 2;
   }
 }
+
+/* ---- Phones: one tall card. The film sits in the middle, the controls inside its corners. */
+@media (max-width: 639px) {
+  .billboard {
+    padding: 0 0.75rem 2rem;
+  }
+  .billboard-frame {
+    height: clamp(25rem, calc(100svh - 7.5rem), 36rem);
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1.25rem;
+    background: #000;
+  }
+  .home .hero-video {
+    border-radius: 0;
+    transition: transform 0.8s ease;
+  }
+  /* The end card sits in the middle of the film, so it can be enlarged without losing words. */
+  .home .hero-video.on-end-card {
+    transform: scale(1.4);
+  }
+  .billboard-controls {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0;
+  }
+  .billboard-actions {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    padding: 0;
+  }
+  .billboard-actions .pill {
+    min-height: 3rem;
+    padding: 0 0.75rem;
+  }
+}
