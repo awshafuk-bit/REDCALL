@@ -114,14 +114,9 @@ summary:focus-visible {
   .btn-quiet:hover {
     background: rgb(255 255 255 / 0.16);
   }
-  /* Safety notice: kept prominent. */
+  /* Safety notice: kept prominent with white text, no rule or box. */
   .callout {
-    border-left: 2px solid var(--color-brand);
-    padding-left: 1rem;
     color: var(--color-ink) !important;
-  }
-  .eyebrow {
-    @apply text-xs font-semibold tracking-[0.18em] text-[var(--color-brand-text)] uppercase;
   }
   .nav-link {
     @apply text-[0.95rem] text-[var(--color-ink-soft)] transition-colors duration-150 hover:text-[var(--color-ink)];
@@ -136,14 +131,6 @@ summary:focus-visible {
     @apply text-sm text-[var(--color-ink-soft)] transition-colors duration-150 hover:text-[var(--color-ink)];
   }
 
-  /* Oversized initial for the owning entity name. line-height:0 keeps it from
-     growing the line box it sits in. */
-  .brand-initial {
-    font-size: 1.5em;
-    line-height: 0;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
   .field-label {
     @apply mb-1 block text-sm font-semibold text-[var(--color-ink)];
   }
@@ -393,7 +380,7 @@ body.home {
   align-items: flex-start;
 }
 .store-badge small {
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
 }
 .store-badge strong {
   font-size: 0.8125rem;
@@ -455,6 +442,10 @@ body.home {
   text-align: center;
   font-size: 0.9375rem;
   color: var(--color-ink-soft);
+}
+.hero-note strong {
+  font-weight: 500;
+  color: #fff;
 }
 
 /* Sound: a bare speaker icon with a soft shadow, bottom right of the film. */
@@ -678,7 +669,7 @@ body.home {
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: rgb(255 255 255 / 0.24);
+  color: rgb(255 255 255 / 0.45);
   font-variant-numeric: tabular-nums;
 }
 .step h2 {
