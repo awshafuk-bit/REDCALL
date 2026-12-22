@@ -241,13 +241,3 @@ document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
   set(false)
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'))
 })
-
-/* Homepage: the nav is clear over the film and turns solid once the page scrolls past it. */
-const homeHeader = document.querySelector('.home .site-header')
-if (homeHeader) {
-  const onScroll = () =>
-    homeHeader.classList.toggle('is-scrolled', window.scrollY > window.innerHeight - homeHeader.offsetHeight)
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll)
-  onScroll()
-}
