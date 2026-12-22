@@ -104,6 +104,7 @@
     <main id="main">
       <section class="page-intro">
         <div class="container-page">
+          <span class="label" aria-hidden="true">[ SECURITY ]</span>
           <h1 class="page-title">Security and data handling</h1>
           <p class="lead">This page is a general summary. Our <a href="/privacy">Privacy Policy</a> is the full description of how we collect, use and protect information.</p>
         </div>
@@ -111,48 +112,71 @@
 
       <section class="page-body">
         <div class="container-page">
-          <div class="topic reveal">
-            <h2>Where data is held</h2>
-            <div class="prose">
+          <div class="cards">
+            <article class="card reveal">
+              <span class="card-num">01</span>
+              <h2>Where data is held</h2>
               <p>Our database is hosted in Singapore. Some of the service providers we use to send notifications, text messages and emails operate in the United States and other countries.</p>
-            </div>
-          </div>
-          <div class="topic reveal">
-            <h2>Location</h2>
-            <div class="prose">
-              <p>RedCall does not track where your people are. If a person allows location access, their own phone works out whether they are at the workplace, and only the result is sent to us: on site or off site, with the time. We never receive, store or see coordinates, and there is no map or location history. The <a href="/privacy">Privacy Policy</a> sets this out in full.</p>
-            </div>
-          </div>
-          <div class="topic reveal">
-            <h2>Who can access it</h2>
-            <div class="prose">
-              <p>Management tools, including incident reports and team details, are limited to a workplace's authorised managers (Admins). Team members who are part of an alert can see the details of that alert. A limited number of RedCall personnel can access information where needed to provide support, keep the service secure and meet legal obligations.</p>
-            </div>
-          </div>
-          <div class="topic reveal">
-            <h2>Manager sign-in</h2>
-            <div class="prose">
+            </article>
+            <article class="card reveal">
+              <span class="card-num">02</span>
+              <h2>No location tracking</h2>
+              <p>RedCall does not track where your people are. We never receive, store or see coordinates, and there is no map or location history.</p>
+            </article>
+            <article class="card reveal">
+              <span class="card-num">03</span>
+              <h2>Manager sign-in</h2>
               <p>Managers sign in with their email address, then a one-time code sent to that address, followed by a code from an authenticator app.</p>
-            </div>
+            </article>
+            <article class="card reveal">
+              <span class="card-num">04</span>
+              <h2>Encryption</h2>
+              <p>Information is sent over encrypted connections. No system is completely secure.</p>
+            </article>
           </div>
-          <div class="topic reveal">
-            <h2>Incident records</h2>
-            <div class="prose">
-              <p>After an alert or drill ends, a PDF incident report is emailed to the workplace's report address. Accidental alerts that are cancelled straight away do not create a report. Workplaces should keep their own copies, as RedCall is not an archive.</p>
+          <p class="security-contact reveal">Found a security issue? Email <a href="mailto:info@redcall.com.au">info@redcall.com.au</a></p>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="sfaq-title">
+        <div class="container-page">
+          <span class="label" aria-hidden="true">[ FAQ ]</span>
+          <h2 id="sfaq-title" class="section-title reveal">Questions</h2>
+          <div class="faq-list mt-10">
+            <div class="faq-item">
+              <h3 class="faq-q">
+                <button type="button" id="sfaq-q1" aria-expanded="true" aria-controls="sfaq-a1" data-faq-toggle>
+                  <span>Who can access our information?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="sfaq-a1" role="region" aria-labelledby="sfaq-q1">
+                <div>
+                  <div class="prose"><p>Management tools, including incident reports and team details, are limited to a workplace's authorised managers (Admins). Team members who are part of an alert can see the details of that alert. A limited number of RedCall personnel can access information where needed to provide support, keep the service secure and meet legal obligations.</p></div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="topic reveal">
-            <h2>Encryption and contact</h2>
-            <div class="prose">
-              <p>Information is sent over encrypted connections. No system is completely secure. For security or privacy questions, email <a href="mailto:info@redcall.com.au">info@redcall.com.au</a>.</p>
+            <div class="faq-item">
+              <h3 class="faq-q">
+                <button type="button" id="sfaq-q2" aria-expanded="true" aria-controls="sfaq-a2" data-faq-toggle>
+                  <span>What happens to incident records?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="sfaq-a2" role="region" aria-labelledby="sfaq-q2">
+                <div>
+                  <div class="prose"><p>After an alert or drill ends, a PDF incident report is emailed to the workplace's report address. Accidental alerts that are cancelled straight away do not create a report. Workplaces should keep their own copies, as RedCall is not an archive.</p></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="page-invite">
+      <section class="closing" aria-labelledby="closing-title">
         <div class="container-page reveal">
-          <p>See it on your own team.</p>
+          <span class="label" aria-hidden="true">[ REQUEST A DEMO ]</span>
+          <h2 id="closing-title">See RedCall run a drill on your own team.</h2>
           <a href="/about#demo" class="btn-demo">Request a demo</a>
         </div>
       </section>
@@ -161,7 +185,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
 
-        <div class="grid grid-cols-2 gap-10 py-10 lg:grid-cols-4">
+        <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
           <div>
             <h2 class="footer-heading">Product</h2>
             <ul class="mt-4 flex flex-col gap-2">
@@ -174,18 +198,12 @@
             <h2 class="footer-heading">Company</h2>
             <ul class="mt-4 flex flex-col gap-2">
               <li><a href="/about" class="footer-link">About</a></li>
-              <li><a href="/support" class="footer-link">Support</a></li>
+              <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/terms" class="footer-link">Terms</a></li>
+              <li><a href="mailto:info@redcall.com.au" class="footer-link">Contact</a></li>
             </ul>
           </div>
-          <div>
-            <h2 class="footer-heading">Contact</h2>
-            <ul class="mt-4 flex flex-col gap-2">
-              <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
-              <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
-              <li class="text-sm text-[var(--color-ink-soft)]">Melbourne VIC, Australia</li>
-            </ul>
-          </div>
-          <div>
+          <div class="col-span-2 md:col-span-1">
             <h2 class="footer-heading">Get the app</h2>
             <div class="mt-4 flex flex-col items-start gap-3">
               <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
@@ -240,9 +258,9 @@
         <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
           <ul class="flex flex-wrap gap-x-6">
-            <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-            <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
-            <li><a href="/support" class="footer-link">Help</a></li>
+            <li><a href="/support" class="footer-link">Help and support</a></li>
+            <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
+            <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
           </ul>
         </div>
       </div>

@@ -95,6 +95,7 @@
       <section class="relative overflow-hidden">
         <div class="relative flex min-h-[520px] w-full items-center py-16 sm:min-h-[70svh]">
           <div class="container-page">
+            <span class="label" aria-hidden="true">[ ERROR 404 ]</span>
             <h1 class="text-4xl leading-tight text-[var(--color-ink)] sm:text-5xl">
               That page is not here
             </h1>
@@ -104,9 +105,15 @@
             </p>
             <div class="mt-10 flex flex-wrap items-center gap-4">
               <a href="/" class="btn-primary">Back to home</a>
-              <a href="/about#demo" class="btn-quiet">Request a demo</a>
             </div>
           </div>
+        </div>
+      </section>
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="container-page reveal">
+          <span class="label" aria-hidden="true">[ REQUEST A DEMO ]</span>
+          <h2 id="closing-title">See RedCall run a drill on your own team.</h2>
+          <a href="/about#demo" class="btn-demo">Request a demo</a>
         </div>
       </section>
     </main>
@@ -114,7 +121,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
 
-        <div class="grid grid-cols-2 gap-10 py-10 lg:grid-cols-4">
+        <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
           <div>
             <h2 class="footer-heading">Product</h2>
             <ul class="mt-4 flex flex-col gap-2">
@@ -127,18 +134,12 @@
             <h2 class="footer-heading">Company</h2>
             <ul class="mt-4 flex flex-col gap-2">
               <li><a href="/about" class="footer-link">About</a></li>
-              <li><a href="/support" class="footer-link">Support</a></li>
+              <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/terms" class="footer-link">Terms</a></li>
+              <li><a href="mailto:info@redcall.com.au" class="footer-link">Contact</a></li>
             </ul>
           </div>
-          <div>
-            <h2 class="footer-heading">Contact</h2>
-            <ul class="mt-4 flex flex-col gap-2">
-              <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
-              <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
-              <li class="text-sm text-[var(--color-ink-soft)]">Melbourne VIC, Australia</li>
-            </ul>
-          </div>
-          <div>
+          <div class="col-span-2 md:col-span-1">
             <h2 class="footer-heading">Get the app</h2>
             <div class="mt-4 flex flex-col items-start gap-3">
               <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
@@ -193,9 +194,9 @@
         <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
           <ul class="flex flex-wrap gap-x-6">
-            <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-            <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
-            <li><a href="/support" class="footer-link">Help</a></li>
+            <li><a href="/support" class="footer-link">Help and support</a></li>
+            <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
+            <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
           </ul>
         </div>
       </div>
