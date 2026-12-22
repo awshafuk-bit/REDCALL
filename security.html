@@ -14,7 +14,7 @@
       content="How RedCall handles workplace data in general terms: where it is held, who can access it, how managers sign in and how incident records are kept."
     />
     <link rel="canonical" href="https://redcall.com.au/security" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#faf9f5" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RedCall" />
     <meta property="og:locale" content="en_AU" />
@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap"
     />
     <link rel="stylesheet" href="/src/index.css" />
   </head>
@@ -54,7 +54,7 @@
           href="/"
           class="wordmark"
         >
-          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <img src="/redcall-mark.svg" alt="" width="67" height="42" />
           RedCall
         </a>
         <nav aria-label="Primary" class="primary-nav hidden lg:flex">
@@ -120,8 +120,10 @@
             </article>
             <article class="card reveal">
               <span class="card-num">02</span>
-              <h2>No location tracking</h2>
-              <p>RedCall does not track where your people are. We never receive, store or see coordinates, and there is no map or location history.</p>
+              <h2>Location: on site or not, nothing more</h2>
+              <p>RedCall asks for location access so that a loud alert sounds for the people who are at the workplace, and does not wake people who are off duty. Your phone compares its own position with your workplace's position, and that check happens on your phone.</p>
+              <p>If you choose &ldquo;Always&rdquo;, your phone can also tell RedCall when you arrive at or leave work while the app is closed. Only your inside or outside status and a time are sent. We never receive, store or see coordinates, there is no map or location history, and it is never used for ads or sold.</p>
+              <p>You can decline or change this at any time in your phone settings. Alerts still reach you as notifications.</p>
             </article>
             <article class="card reveal">
               <span class="card-num">03</span>
@@ -184,44 +186,55 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-
-        <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
-          <div>
-            <h2 class="footer-heading">Product</h2>
-            <ul class="mt-4 flex flex-col gap-2">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="/" class="footer-wordmark"><img src="/redcall-mark.svg" alt="" width="67" height="42" />RedCall</a>
+            <div class="footer-app">
+              <h2 class="footer-heading">Download the app</h2>
+              <div class="footer-badges">
+                <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#00d2ff" d="M3 2.5v19l10-9.5z"/><path fill="#00f076" d="M3 2.5 13 12l3.3-3.1z"/><path fill="#ff3a44" d="M3 21.5 13 12l3.3 3.1z"/><path fill="#ffc900" d="M16.3 8.9 13 12l3.3 3.1 4.2-2.3c.7-.4.7-1.2 0-1.6z"/></svg>
+                <span><small>Get it on</small><strong>Google Play</strong></span>
+              </a>
+              <a href="https://apps.apple.com/au/app/redcall/id6822684908" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store (opens in a new tab)">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                <span><small>Download on the</small><strong>App Store</strong></span>
+              </a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-groups">
+          <details class="footer-group">
+            <summary><h2 class="footer-heading">Product</h2><svg class="footer-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
               <li><a href="/how-it-works" class="footer-link">How It Works</a></li>
               <li><a href="/security" class="footer-link">Security</a></li>
               <li><a href="/faq" class="footer-link">FAQ</a></li>
             </ul>
-          </div>
-          <div>
-            <h2 class="footer-heading">Company</h2>
-            <ul class="mt-4 flex flex-col gap-2">
+          </details>
+          <details class="footer-group">
+            <summary><h2 class="footer-heading">Company</h2><svg class="footer-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
               <li><a href="/about" class="footer-link">About</a></li>
               <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
               <li><a href="/terms" class="footer-link">Terms</a></li>
               <li><a href="mailto:info@redcall.com.au" class="footer-link">Contact</a></li>
             </ul>
-          </div>
-          <div class="col-span-2 md:col-span-1">
-            <h2 class="footer-heading">Get the app</h2>
-            <div class="mt-4 flex flex-col items-start gap-3">
-              <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#00d2ff" d="M3 2.5v19l10-9.5z"/><path fill="#00f076" d="M3 2.5 13 12l3.3-3.1z"/><path fill="#ff3a44" d="M3 21.5 13 12l3.3 3.1z"/><path fill="#ffc900" d="M16.3 8.9 13 12l3.3 3.1 4.2-2.3c.7-.4.7-1.2 0-1.6z"/></svg>
-              <span><small>Get it on</small><strong>Google Play</strong></span>
-            </a>
-            <a href="https://apps.apple.com/au/app/redcall/id6822684908" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store (opens in a new tab)">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              <span><small>Download on the</small><strong>App Store</strong></span>
-            </a>
-            </div>
+          </details>
+          <details class="footer-group">
+            <summary><h2 class="footer-heading">Help and support</h2><svg class="footer-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="/support" class="footer-link">Help and support</a></li>
+              <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
+              <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
+            </ul>
+          </details>
           </div>
         </div>
-
-        <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 class="footer-heading">Follow us</h2>
-            <ul class="mt-4 flex items-center gap-3" aria-label="RedCall on social media">
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
+            <ul class="footer-social" aria-label="RedCall on social media">
             <li>
               <a
                 href="https://www.linkedin.com/company/redcallau/"
@@ -250,18 +263,10 @@
             </li>
           </ul>
           </div>
-        </div>
-
-        <p class="mt-10 text-xs text-[var(--color-ink-soft)]">
-          In an emergency, call 000 first. RedCall does not replace emergency services.
-        </p>
-        <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
-          <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
-          <ul class="flex flex-wrap gap-x-6">
-            <li><a href="/support" class="footer-link">Help and support</a></li>
-            <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
-            <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
-          </ul>
+          <div class="footer-note">
+            <h2 class="footer-heading">Important</h2>
+            <p>In an emergency, call 000 first. RedCall does not replace emergency services.</p>
+          </div>
         </div>
       </div>
     </footer>
