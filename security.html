@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="How RedCall handles workplace data in general terms: where it is held, who can access it, how managers sign in and how incident records are kept."
+      content="Where RedCall data is held, what location access is used for, how wardens and admins sign in, and how incident records are kept."
     />
     <link rel="canonical" href="https://redcall.com.au/security" />
     <meta name="theme-color" content="#faf9f5" />
@@ -19,15 +19,15 @@
     <meta property="og:site_name" content="RedCall" />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:url" content="https://redcall.com.au/security" />
-    <meta property="og:title" content="Security &amp; Data Handling | RedCall" />
+    <meta property="og:title" content="Security and Data Handling | RedCall Emergency Alert App" />
     <meta
       property="og:description"
-      content="How RedCall handles workplace data in general terms: where it is held, who can access it, how managers sign in and how incident records are kept."
+      content="Where RedCall data is held, what location access is used for, how wardens and admins sign in, and how incident records are kept."
     />
-    <meta name="twitter:title" content="Security &amp; Data Handling | RedCall" />
+    <meta name="twitter:title" content="Security and Data Handling | RedCall Emergency Alert App" />
     <meta
       name="twitter:description"
-      content="How RedCall handles workplace data in general terms: where it is held, who can access it, how managers sign in and how incident records are kept."
+      content="Where RedCall data is held, what location access is used for, how wardens and admins sign in, and how incident records are kept."
     />
     <meta property="og:image" content="https://redcall.com.au/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -35,7 +35,7 @@
     <meta property="og:image:alt" content="RedCall: Workplace Emergency Alerts &amp; Response Coordination" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://redcall.com.au/og-image.png" />
-    <title>Security &amp; Data Handling | RedCall</title>
+    <title>Security and Data Handling | RedCall Emergency Alert App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -106,29 +106,43 @@
         <div class="container-page">
           <span class="label" aria-hidden="true">[ SECURITY ]</span>
           <h1 class="page-title">Security and data handling</h1>
-          <p class="lead">This page is a general summary. Our <a href="/privacy">Privacy Policy</a> is the full description of how we collect, use and protect information.</p>
         </div>
       </section>
 
       <section class="page-body">
         <div class="container-page">
-          <div class="cards">
-            <article class="card reveal">
-              <span class="card-num">01</span>
-              <h2>Where data is held</h2>
-              <p>Our database is hosted in Singapore. Some of the service providers we use to send notifications, text messages and emails operate in the United States and other countries.</p>
+          <div class="cards cards-security">
+            <article class="card card-wide card-location reveal">
+              <div class="card-location-text">
+                <span class="card-num">01</span>
+                <h2>Location: one question, one answer</h2>
+                <p>RedCall asks your phone one question: are you at work right now? Your phone checks this itself and answers yes or no. That&rsquo;s the whole conversation.</p>
+                <p>Think of asking a teenager how their day was. You get one word back, never the details. RedCall gets &lsquo;yes&rsquo; or &lsquo;no&rsquo;, never where you are, where you&rsquo;ve been or where you&rsquo;re going.</p>
+                <p><strong>Why &lsquo;Always&rsquo;?</strong> So your phone can answer even when the app is closed. That way a loud alarm reaches the people at work, and staff who are off duty aren&rsquo;t woken at 3 am.</p>
+                <p><strong>What we never see:</strong> your coordinates, a map, your route or your location history. We keep only the latest yes or no, it&rsquo;s deleted when you sign out, and it&rsquo;s never sold or used for ads.</p>
+                <p><strong>You&rsquo;re in control.</strong> Change it any time in your phone settings, and you&rsquo;ll still get every alert as a notification.</p>
+              </div>
+              <figure class="chat-demo" aria-label="RedCall asks your phone: At work? Your phone answers: Yes. That's all RedCall ever learns.">
+                <div class="chat-row chat-in">
+                  <span class="chat-who">RedCall</span>
+                  <span class="chat-bubble">At work?</span>
+                </div>
+                <div class="chat-row chat-out">
+                  <span class="chat-who">Your phone</span>
+                  <span class="chat-bubble">Yes.</span>
+                </div>
+                <figcaption>That&rsquo;s all RedCall ever learns.</figcaption>
+              </figure>
             </article>
             <article class="card reveal">
               <span class="card-num">02</span>
-              <h2>Location: on site or not, nothing more</h2>
-              <p>RedCall asks for location access so that a loud alert sounds for the people who are at the workplace, and does not wake people who are off duty. Your phone compares its own position with your workplace's position, and that check happens on your phone.</p>
-              <p>If you choose &ldquo;Always&rdquo;, your phone can also tell RedCall when you arrive at or leave work while the app is closed. Only your inside or outside status and a time are sent. We never receive, store or see coordinates, there is no map or location history, and it is never used for ads or sold.</p>
-              <p>You can decline or change this at any time in your phone settings. Alerts still reach you as notifications.</p>
+              <h2>Stored in Australia</h2>
+              <p>Your workplace&rsquo;s data is stored in Australia, in Sydney. To deliver alerts, RedCall uses trusted global services, such as Apple and Google for notifications and a specialist provider for text messages. Our <a href="/privacy">Privacy Policy</a> lists where these providers operate.</p>
             </article>
             <article class="card reveal">
               <span class="card-num">03</span>
-              <h2>Manager sign-in</h2>
-              <p>Managers sign in with their email address, then a one-time code sent to that address, followed by a code from an authenticator app.</p>
+              <h2>Warden and admin sign-in</h2>
+              <p>Wardens and admins sign in with their email address, then a one-time code sent to that address, followed by a code from an authenticator app.</p>
             </article>
             <article class="card reveal">
               <span class="card-num">04</span>
@@ -137,41 +151,6 @@
             </article>
           </div>
           <p class="security-contact reveal">Found a security issue? Email <a href="mailto:info@redcall.com.au">info@redcall.com.au</a></p>
-        </div>
-      </section>
-
-      <section class="home-section" aria-labelledby="sfaq-title">
-        <div class="container-page">
-          <span class="label" aria-hidden="true">[ FAQ ]</span>
-          <h2 id="sfaq-title" class="section-title reveal">Questions</h2>
-          <div class="faq-list mt-10">
-            <div class="faq-item">
-              <h3 class="faq-q">
-                <button type="button" id="sfaq-q1" aria-expanded="true" aria-controls="sfaq-a1" data-faq-toggle>
-                  <span>Who can access our information?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="faq-a" id="sfaq-a1" role="region" aria-labelledby="sfaq-q1">
-                <div>
-                  <div class="prose"><p>Management tools, including incident reports and team details, are limited to a workplace's authorised managers (Admins). Team members who are part of an alert can see the details of that alert. A limited number of RedCall personnel can access information where needed to provide support, keep the service secure and meet legal obligations.</p></div>
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <h3 class="faq-q">
-                <button type="button" id="sfaq-q2" aria-expanded="true" aria-controls="sfaq-a2" data-faq-toggle>
-                  <span>What happens to incident records?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="faq-a" id="sfaq-a2" role="region" aria-labelledby="sfaq-q2">
-                <div>
-                  <div class="prose"><p>After an alert or drill ends, a PDF incident report is emailed to the workplace's report address. Accidental alerts that are cancelled straight away do not create a report. Workplaces should keep their own copies, as RedCall is not an archive.</p></div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
