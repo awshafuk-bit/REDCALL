@@ -1,0 +1,40 @@
+# RedCall
+
+> RedCall is the Australian-built emergency alert app for workplaces. One alert reaches every phone at once and shows live who is safe and who needs help.
+
+RedCall is made by Valmere Group Pty Ltd (ABN 13 702 167 780), Melbourne, Australia. It is available on iPhone and Android. In an emergency, always call 000 first. RedCall supports a workplace's emergency plan; it does not replace calling 000 or the building's alarm system, and it does not contact emergency services.
+
+## Who it is for
+
+Teams that work on site: hotels, hospitality, retail, offices, healthcare and warehouses.
+
+## How it works
+
+1. Raise it. Anyone on the team taps the alert button three times and picks what's happening: fire, medical, armed threat, lockdown and more.
+2. Everyone knows. Every phone on the team goes off at the same moment, even on silent once staff allow it. Loud when people need to move. Silent when noise could put them at risk, with a text message as backup.
+3. Everyone accounted for. Each person marks themselves safe or not safe, and the whole team sees who still needs help. Help comes from whoever is closest, and wardens and admins send instructions to everyone.
+4. Everything on record. When the alert ends, a full incident report is emailed to you: who raised it, every reply and chat message, all with times.
+
+## Privacy and security
+
+- Workplace data is stored in Australia, in Sydney. To deliver alerts, RedCall uses global services, such as Apple and Google for notifications and a specialist provider for text messages; some of these providers operate in the United States and other countries.
+- Location access is used so that a loud alert sounds for the people who are at the workplace. The phone compares its own position with the workplace's position, and only an inside or outside status and a time are sent. RedCall never receives, stores or sees coordinates, keeps no map or location history, and never uses location for ads or sells it.
+- Wardens and admins sign in with their email address, then a one-time code sent to that address, followed by a code from an authenticator app.
+- Information is sent over encrypted connections.
+- Incident records are kept while a workplace uses RedCall, and are deleted or de-identified within 12 months after the workplace closes its account, unless the law requires longer.
+
+## Pages
+
+- [Home](https://redcall.com.au/)
+- [How It Works](https://redcall.com.au/how-it-works)
+- [Security](https://redcall.com.au/security)
+- [FAQ](https://redcall.com.au/faq)
+- [About and request a demo](https://redcall.com.au/about)
+- [Get the app](https://redcall.com.au/get)
+- [Support](https://redcall.com.au/support)
+- [Privacy Policy](https://redcall.com.au/privacy)
+- [Terms of Use](https://redcall.com.au/terms)
+
+## Contact
+
+info@redcall.com.au · 0489 020 900

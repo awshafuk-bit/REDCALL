@@ -38,11 +38,37 @@ if (demoForm) {
   contact.addEventListener('input', checkContact)
   checkContact()
 
+  /* With JS on, show a short message under each field instead of the browser's bubble.
+     Without JS the browser's own required-field checks still apply. */
+  demoForm.noValidate = true
+  const fields = [...demoForm.querySelectorAll('.field-input')]
+  const showFieldState = (input) => {
+    const message = document.getElementById(input.getAttribute('aria-describedby'))
+    const bad = !input.checkValidity()
+    input.classList.toggle('is-invalid', bad)
+    input.setAttribute('aria-invalid', String(bad))
+    if (message) message.hidden = !bad
+    return !bad
+  }
+  fields.forEach((input) => {
+    input.addEventListener('blur', () => {
+      if (input.value.trim()) showFieldState(input)
+    })
+    input.addEventListener('input', () => {
+      if (input.classList.contains('is-invalid')) showFieldState(input)
+    })
+  })
+
   demoForm.addEventListener('submit', async (event) => {
     checkContact()
-    if (!demoForm.checkValidity()) return
-
     event.preventDefault()
+    const firstBad = fields.find((input) => !showFieldState(input))
+    if (firstBad) {
+      fields.forEach(showFieldState)
+      firstBad.focus()
+      return
+    }
+
     error.hidden = true
     submit.disabled = true
     submit.textContent = 'Sending...'
@@ -215,12 +241,13 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
+        // Show it once it comes into view, or straight away if the page jumped past it.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return
         entry.target.classList.add('is-visible')
         observer.unobserve(entry.target)
       })
     },
-    { threshold: 0.05 },
+    { threshold: 0, rootMargin: '0px 0px -5% 0px' },
   )
   document.querySelectorAll('.reveal').forEach((item) => {
     if (item.getBoundingClientRect().top < window.innerHeight) return
@@ -243,7 +270,7 @@ document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
 })
 
 // How It Works animations: play only while on screen.
-const demos = document.querySelectorAll('.demo')
+const demos = document.querySelectorAll('.demo, .chat-demo')
 if (demos.length && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.target.classList.toggle('is-playing', e.isIntersecting)),
