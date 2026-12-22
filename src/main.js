@@ -78,62 +78,135 @@ if (demoForm) {
   })
 }
 
-/* Homepage motion. Visitors who ask for reduced motion get a still poster with play controls,
-   and no scroll animation. */
+/* Homepage film. It plays once and stops on its end card, where the film draws a "Request a
+   demo" button; a real link is laid over that button so it works. Visitors who ask for reduced
+   motion get the still poster and a play control, and no scroll animation. */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const heroVideo = document.querySelector('[data-hero-video]')
-
-/* The file fades to black at the very end, so stop on the lit end card and stay there. */
-let heroHeld = false
-if (heroVideo) {
-  const holdAt = Number(heroVideo.dataset.holdAt)
-  heroVideo.addEventListener('timeupdate', () => {
-    if (heroHeld || !holdAt || heroVideo.currentTime < holdAt) return
-    heroHeld = true
-    heroVideo.pause()
-  })
-}
-
-/* Sound: browsers only allow it to start by itself for some visitors. Try with sound, fall
-   back to muted, and let the button turn it on or off. */
 const soundButton = document.querySelector('[data-hero-sound]')
 const replayButton = document.querySelector('[data-hero-replay]')
-if (heroVideo && soundButton && replayButton) {
-  const restart = () => {
-    heroHeld = false
-    heroVideo.currentTime = 0
-    heroVideo.play()
+const filmCta = document.querySelector('[data-film-cta]')
+
+/* Where each film draws its end-card button, as fractions of the frame (left, top, right, bottom),
+   and when it appears. Measured from the files; update if the films change. */
+const END_BUTTON = {
+  desktop: [0.395, 0.695, 0.605, 0.8],
+  mobile: [0.275, 0.548, 0.73, 0.62],
+}
+const END_BUTTON_FROM = 25.5
+
+if (heroVideo) {
+  const holdAt = Number(heroVideo.dataset.holdAt) || 0
+  let held = false
+
+  /* Portrait screens (phones, and tablets held upright) get the 9:16 film, everything else the
+     16:9 one. Chosen here rather than with <source media>, and swapped when the screen rotates or
+     is resized across the line. */
+  const phone = window.matchMedia('(orientation: portrait)')
+  const useSource = () => {
+    const kind = phone.matches ? 'mobile' : 'desktop'
+    if (heroVideo.dataset.kind === kind) return
+    const wasPlaying = heroVideo.dataset.kind && !heroVideo.paused
+    const wasHeld = held
+    heroVideo.dataset.kind = kind
+    heroVideo.poster = heroVideo.dataset[kind === 'mobile' ? 'posterMobile' : 'posterDesktop']
+    heroVideo.src = heroVideo.dataset[kind === 'mobile' ? 'srcMobile' : 'srcDesktop']
+    /* A film already stopped on its end card stays there in the new size, without autoplaying. */
+    if (wasHeld) heroVideo.autoplay = false
+    heroVideo.load()
+    if (wasHeld) {
+      heroVideo.addEventListener(
+        'loadedmetadata',
+        () => {
+          heroVideo.currentTime = holdAt
+          heroVideo.pause()
+        },
+        { once: true },
+      )
+    } else if (!reducedMotion || wasPlaying) {
+      heroVideo.play().catch(() => {})
+    }
   }
-  const showState = () => {
-    const muted = heroVideo.muted
-    soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute')
-    soundButton.querySelector('[data-icon="muted"]').toggleAttribute('hidden', !muted)
-    soundButton.querySelector('[data-icon="on"]').toggleAttribute('hidden', muted)
+
+  /* Lay the link over the film's own button, wherever object-fit and object-position put it. */
+  const placeCta = () => {
+    if (!filmCta || !heroVideo.videoWidth) return
+    const box = END_BUTTON[heroVideo.dataset.kind] || END_BUTTON.desktop
+    const style = getComputedStyle(heroVideo)
+    const cw = heroVideo.clientWidth
+    const ch = heroVideo.clientHeight
+    const scale = (style.objectFit === 'contain' ? Math.min : Math.max)(cw / heroVideo.videoWidth, ch / heroVideo.videoHeight)
+    const w = heroVideo.videoWidth * scale
+    const h = heroVideo.videoHeight * scale
+    const [px, py] = style.objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+    const x = (cw - w) * (Number.isNaN(px) ? 0.5 : px)
+    const y = (ch - h) * (Number.isNaN(py) ? 0.5 : py)
+    filmCta.style.left = `${x + box[0] * w}px`
+    filmCta.style.top = `${y + box[1] * h}px`
+    filmCta.style.width = `${(box[2] - box[0]) * w}px`
+    filmCta.style.height = `${(box[3] - box[1]) * h}px`
   }
-  heroVideo.addEventListener('volumechange', showState)
-  soundButton.addEventListener('click', () => {
-    heroVideo.muted = !heroVideo.muted
-    if (!heroVideo.muted && (heroHeld || heroVideo.ended)) restart()
+  const setCtaLive = (live) => {
+    if (!filmCta) return
+    filmCta.classList.toggle('is-live', live)
+    filmCta.tabIndex = live ? 0 : -1
+    filmCta.setAttribute('aria-hidden', String(!live))
+  }
+
+  heroVideo.addEventListener('timeupdate', () => {
+    const t = heroVideo.currentTime
+    setCtaLive(t >= END_BUTTON_FROM)
+    /* The file fades to black at the very end, so stop on the lit end card and stay there. */
+    if (!held && holdAt && t >= holdAt) {
+      held = true
+      heroVideo.pause()
+    }
   })
-  replayButton.addEventListener('click', restart)
-  soundButton.hidden = false
-  replayButton.hidden = false
+  heroVideo.addEventListener('loadedmetadata', placeCta)
+  window.addEventListener('resize', placeCta)
+
+  const restart = () => {
+    held = false
+    setCtaLive(false)
+    heroVideo.currentTime = 0
+    heroVideo.play().catch(() => {})
+  }
+
+  if (reducedMotion) {
+    heroVideo.removeAttribute('autoplay')
+    heroVideo.autoplay = false
+    heroVideo.controls = true
+  }
+  useSource()
+  phone.addEventListener('change', () => {
+    useSource()
+    placeCta()
+  })
 
   if (!reducedMotion) {
-    heroVideo.muted = false
-    heroVideo.play().catch(() => {
-      heroVideo.muted = true
-      heroVideo.play().catch(() => {})
-    })
+    /* Sound starts off. The icon shows the current state and swaps when it changes. Turning sound
+       on after the film has stopped plays it again from the start. */
+    if (soundButton) {
+      const showState = () => {
+        const muted = heroVideo.muted
+        soundButton.dataset.muted = String(muted)
+        soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off')
+      }
+      soundButton.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted
+        if (!heroVideo.muted && (held || heroVideo.ended)) restart()
+        else if (heroVideo.paused) heroVideo.play().catch(() => {})
+      })
+      heroVideo.addEventListener('volumechange', showState)
+      showState()
+      soundButton.hidden = false
+    }
+    if (replayButton) {
+      replayButton.addEventListener('click', restart)
+      replayButton.hidden = false
+    }
   }
-  showState()
-}
-
-if (heroVideo && reducedMotion) {
-  heroVideo.removeAttribute('autoplay')
-  heroVideo.controls = true
-  heroVideo.load()
 }
 
 /* Only blocks that start below the screen are hidden and faded in. Anything already in view
@@ -154,4 +227,27 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     item.classList.add('will-reveal')
     observer.observe(item)
   })
+}
+
+/* FAQ accordion. Each question is a button with aria-expanded; answers start closed once this
+   runs, so without JavaScript every answer is simply visible. */
+document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'))
+  if (!panel) return
+  const set = (open) => {
+    button.setAttribute('aria-expanded', String(open))
+    panel.dataset.collapsed = String(!open)
+  }
+  set(false)
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'))
+})
+
+/* Homepage: the nav is clear over the film and turns solid once the page scrolls past it. */
+const homeHeader = document.querySelector('.home .site-header')
+if (homeHeader) {
+  const onScroll = () =>
+    homeHeader.classList.toggle('is-scrolled', window.scrollY > window.innerHeight - homeHeader.offsetHeight)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  onScroll()
 }

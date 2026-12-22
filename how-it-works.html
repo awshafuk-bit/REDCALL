@@ -36,35 +36,41 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://redcall.com.au/og-image.png" />
     <title>How RedCall Works | Incident Response</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
 
 
-    <header class="site-header sticky top-0 z-40">
-      <div class="container-page flex items-center justify-between py-6">
+    <header class="site-header">
+      <div class="container-page header-bar">
         <a
           href="/"
-          class="flex min-h-11 items-center gap-3 text-2xl font-semibold tracking-wide text-[var(--color-ink)]"
+          class="wordmark"
         >
           <img src="/favicon.svg" alt="" width="32" height="32" />
           RedCall
         </a>
-        <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex xl:gap-10">
+        <nav aria-label="Primary" class="primary-nav hidden lg:flex">
           <a href="/" class="nav-link">Home</a>
           <a href="/how-it-works" class="nav-link" aria-current="page">How It Works</a>
           <a href="/security" class="nav-link">Security</a>
           <a href="/faq" class="nav-link">FAQ</a>
           <a href="/about" class="nav-link">About</a>
-          <a href="/about#demo" class="btn-primary">Book a demo</a>
+          <a href="/about#demo" class="btn-nav">Request a demo</a>
         </nav>
         <button
           type="button"
           data-nav-toggle
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class="inline-flex items-center justify-center rounded-lg border border-white/15 p-3 lg:hidden"
+          class="nav-toggle lg:hidden"
         >
           <span class="sr-only">Open menu</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -82,7 +88,7 @@
         data-nav-menu
         data-open="false"
         aria-label="Mobile"
-        class="border-t border-white/10 px-6 py-4 data-[open=false]:hidden lg:hidden"
+        class="mobile-nav data-[open=false]:hidden lg:hidden"
       >
         <ul class="flex flex-col gap-2">
           <li><a href="/" class="nav-link block py-1.5">Home</a></li>
@@ -90,37 +96,99 @@
           <li><a href="/security" class="nav-link block py-1.5">Security</a></li>
           <li><a href="/faq" class="nav-link block py-1.5">FAQ</a></li>
           <li><a href="/about" class="nav-link block py-1.5">About</a></li>
-          <li><a href="/about#demo" class="btn-primary w-full">Book a demo</a></li>
+          <li class="pt-3"><a href="/about#demo" class="btn-demo w-full">Request a demo</a></li>
         </ul>
       </nav>
     </header>
 
     <main id="main">
-      <section class="container-page py-20 sm:py-24">
-        <div class="max-w-3xl">
-          <h1 class="text-4xl leading-tight tracking-tight text-[var(--color-ink)] sm:text-5xl lg:text-6xl">How RedCall works</h1>
-          <p class="mt-8 text-base leading-relaxed text-[var(--color-ink-soft)]">RedCall is built for the moments a workplace can't afford confusion. One alert starts a response that your team can see.</p>
-          <h2 class="mt-12 text-2xl leading-snug text-[var(--color-ink)] sm:text-3xl">1. One alert reaches the team</h2>
-          <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">No hunting for the right person, no relayed messages. Everyone on the team receives the alert at once, and people recorded as on site get the loud one.</p>
-          <h2 class="mt-12 text-2xl leading-snug text-[var(--color-ink)] sm:text-3xl">2. Staff see what has been raised and reply Safe or Not Safe</h2>
-          <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">Each person sees what has been raised and what is happening, and can reply to say whether they are safe or not safe.</p>
-          <h2 class="mt-12 text-2xl leading-snug text-[var(--color-ink)] sm:text-3xl">3. Managers coordinate in real time</h2>
-          <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">Managers can see who has replied safe or not safe, and who hasn't responded yet. Silence isn't treated as safety. They can send messages to the team while the incident is still unfolding.</p>
-          <h2 class="mt-12 text-2xl leading-snug text-[var(--color-ink)] sm:text-3xl">4. Every incident is recorded automatically</h2>
-          <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">What happened, who responded and when is recorded while the incident unfolds, so your workplace has its own record afterwards.</p>
-          <h2 class="mt-12 text-2xl leading-snug text-[var(--color-ink)] sm:text-3xl">Before you rely on it</h2>
-          <p class="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)] callout">In an emergency, call 000 first. RedCall helps your team find out and respond. It does not contact the emergency services and it does not replace them. See <a href="/support" class="underline hover:text-[var(--color-ink)]">Support</a> for how alerts work.</p>
-          <div class="mt-12"><a href="/about#demo" class="btn-primary">Book a demo</a></div>
+      <section class="page-intro">
+        <div class="container-page">
+          <span class="label" aria-hidden="true">[ HOW IT WORKS ]</span>
+          <h1 class="page-title">Not a group chat. An emergency response.</h1>
+          <p class="lead">RedCall is built for the moments a workplace can't afford confusion. One alert starts a response that your team can see.</p>
+          <div class="hero-actions"><a href="/about#demo" class="btn-demo">Request a demo</a></div>
+        </div>
+      </section>
+
+      <section class="page-body" aria-label="Three steps">
+        <div class="container-page">
+          <div class="shot-step reveal">
+            <div>
+              <span class="step-num" aria-hidden="true">01</span>
+              <h2><span class="sr-only">Step 1: </span>Raise it.</h2>
+              <p>Three taps on the alert button, then choose what is happening: fire, medical, armed threat, lockdown and more.</p>
+            </div>
+            <!-- PLACEHOLDER: replace with the real app screenshot (app alert button screen). -->
+            <div class="shot-slot" role="img" aria-label="Screenshot placeholder: app alert button screen">Screenshot placeholder<br />01 · app alert button screen</div>
+          </div>
+          <div class="shot-step reveal">
+            <div>
+              <span class="step-num" aria-hidden="true">02</span>
+              <h2><span class="sr-only">Step 2: </span>Everyone knows.</h2>
+              <p>Every phone on the team alerts at the same moment. Loud when people need to move. Silent when noise could put them at risk, with a text message as backup.</p>
+            </div>
+            <!-- PLACEHOLDER: replace with the real app screenshot (incoming alert on a staff phone). -->
+            <div class="shot-slot" role="img" aria-label="Screenshot placeholder: incoming alert on a staff phone">Screenshot placeholder<br />02 · incoming alert on a staff phone</div>
+          </div>
+          <div class="shot-step reveal">
+            <div>
+              <span class="step-num" aria-hidden="true">03</span>
+              <h2><span class="sr-only">Step 3: </span>See who needs help.</h2>
+              <p>People mark themselves safe or not safe. Managers see the list live and can send updates to everyone.</p>
+            </div>
+            <!-- PLACEHOLDER: replace with the real app screenshot (manager view with live replies). -->
+            <div class="shot-slot" role="img" aria-label="Screenshot placeholder: manager view with live replies">Screenshot placeholder<br />03 · manager view with live replies</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="hfaq-title">
+        <div class="container-page">
+          <span class="label" aria-hidden="true">[ FAQ ]</span>
+          <h2 id="hfaq-title" class="section-title reveal">Questions</h2>
+          <div class="faq-list mt-10">
+            <div class="faq-item">
+              <h3 class="faq-q">
+                <button type="button" id="hfaq-q1" aria-expanded="true" aria-controls="hfaq-a1" data-faq-toggle>
+                  <span>How does an alert work?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="hfaq-a1" role="region" aria-labelledby="hfaq-q1">
+                <div>
+                  <div class="prose"><p>When someone raises an alert, everyone on the team receives it at once, and people recorded as on site get the loud one. Each person can reply to say whether they are safe or not safe, and managers can see who has and hasn't responded. How loudly a phone sounds depends on settings such as where the person is and the type of alert. In an emergency, call 000 first. RedCall does not contact the emergency services.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q">
+                <button type="button" id="hfaq-q2" aria-expanded="true" aria-controls="hfaq-a2" data-faq-toggle>
+                  <span>What happens to incident data?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="hfaq-a2" role="region" aria-labelledby="hfaq-q2">
+                <div>
+                  <div class="prose"><p>RedCall records each incident, including who raised and ended the alert, each person's reply, the times and any alert chat messages. The records are kept for as long as the workplace uses RedCall. After a workplace closes its account, they are deleted or de-identified within 12 months unless the law requires them to be kept longer. A PDF report is emailed to the one report address the workplace gave at setup, about 3 minutes after an alert ends, after (i) a real incident that ended (all clear or expired), (ii) a drill, marked as a drill, and (iii) an alert cancelled with the workplace's cancel code. An alert cancelled as accidental by the person who raised it within 2 minutes does not produce a report. Each workplace should keep its own copies of its incident reports. The <a href="/privacy">Privacy Policy</a> explains where data is held and who can see it.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="container-page reveal">
+          <span class="label" aria-hidden="true">[ REQUEST A DEMO ]</span>
+          <h2 id="closing-title">See RedCall run a drill on your own team.</h2>
+          <a href="/about#demo" class="btn-demo">Request a demo</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="flex flex-col items-start gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-center">
-          <p class="text-base font-semibold text-white">Bring RedCall to your workplace.</p>
-          <a href="/about#demo" class="footer-cta">Book a demo</a>
-        </div>
 
         <div class="grid grid-cols-2 gap-10 py-10 md:grid-cols-3">
           <div>
@@ -135,16 +203,23 @@
             <h2 class="footer-heading">Company</h2>
             <ul class="mt-4 flex flex-col gap-2">
               <li><a href="/about" class="footer-link">About</a></li>
-              <li><a href="/support" class="footer-link">Support</a></li>
+              <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/terms" class="footer-link">Terms</a></li>
+              <li><a href="mailto:info@redcall.com.au" class="footer-link">Contact</a></li>
             </ul>
           </div>
           <div class="col-span-2 md:col-span-1">
-            <h2 class="footer-heading">Contact</h2>
-            <ul class="mt-4 flex flex-col gap-2">
-              <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
-              <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
-              <li class="text-sm text-[var(--color-ink-soft)]">Melbourne VIC, Australia</li>
-            </ul>
+            <h2 class="footer-heading">Get the app</h2>
+            <div class="mt-4 flex flex-col items-start gap-3">
+              <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#00d2ff" d="M3 2.5v19l10-9.5z"/><path fill="#00f076" d="M3 2.5 13 12l3.3-3.1z"/><path fill="#ff3a44" d="M3 21.5 13 12l3.3 3.1z"/><path fill="#ffc900" d="M16.3 8.9 13 12l3.3 3.1 4.2-2.3c.7-.4.7-1.2 0-1.6z"/></svg>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </a>
+            <a href="https://apps.apple.com/au/app/redcall/id6822684908" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store (opens in a new tab)">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            </div>
           </div>
         </div>
 
@@ -180,27 +255,17 @@
             </li>
           </ul>
           </div>
-          <div class="flex flex-wrap gap-3">
-            <a href="https://play.google.com/store/apps/details?id=au.com.redcall.app" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play (opens in a new tab)">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#00d2ff" d="M3 2.5v19l10-9.5z"/><path fill="#00f076" d="M3 2.5 13 12l3.3-3.1z"/><path fill="#ff3a44" d="M3 21.5 13 12l3.3 3.1z"/><path fill="#ffc900" d="M16.3 8.9 13 12l3.3 3.1 4.2-2.3c.7-.4.7-1.2 0-1.6z"/></svg>
-              <span><small>Get it on</small><strong>Google Play</strong></span>
-            </a>
-            <a href="https://apps.apple.com/au/app/redcall/id6822684908" class="store-badge" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store (opens in a new tab)">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              <span><small>Download on the</small><strong>App Store</strong></span>
-            </a>
-          </div>
         </div>
 
         <p class="mt-10 text-xs text-[var(--color-ink-soft)]">
           In an emergency, call 000 first. RedCall does not replace emergency services.
         </p>
-        <div class="mt-4 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
+        <div class="mt-4 flex flex-col gap-3 pt-2 text-xs text-[var(--color-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; 2026 Valmere Group Pty Ltd. ABN 13 702 167 780. All rights reserved.</p>
           <ul class="flex flex-wrap gap-x-6">
-            <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-            <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
-            <li><a href="/support" class="footer-link">Help</a></li>
+            <li><a href="/support" class="footer-link">Help and support</a></li>
+            <li><a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a></li>
+            <li><a href="tel:+61489020900" class="footer-link">0489 020 900</a></li>
           </ul>
         </div>
       </div>
