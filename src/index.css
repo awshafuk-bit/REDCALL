@@ -428,15 +428,22 @@ body.home {
   object-fit: cover;
   background: #000;
 }
-/* Ultrawide (wider than 2:1): cover would trim the captions near the bottom, so show the
-   whole film on black instead. */
-@media (min-aspect-ratio: 2/1) {
+/* Wide screens: the film's words sit between about 17% and 95% of its height, so when cover
+   has to trim top and bottom, it trims mostly from the top (72%). That keeps every caption whole
+   up to 2.1:1, which covers big 16:9 monitors with a browser bar and dock. */
+@media (orientation: landscape) {
+  .hero-video {
+    object-position: 50% 72%;
+  }
+}
+/* True ultrawide (wider than 2.1:1): show the whole film on black rather than cut captions. */
+@media (min-aspect-ratio: 21/10) {
   .hero-video {
     object-fit: contain;
   }
-  /* Keep the sound icon on the film's own corner, not out in the black side area. */
-  .hero .sound-toggle {
-    right: calc((100% - 100svh * 16 / 9) / 2 + 1.25rem);
+  /* Keep the controls on the film's own corner, not out in the black side area. */
+  .hero .film-controls {
+    right: calc((100% - 100svh * 16 / 9) / 2 + 1rem);
   }
 }
 
@@ -452,12 +459,18 @@ body.home {
   background: var(--color-paper);
 }
 
-/* Sound: a bare speaker icon with a soft shadow, bottom right of the film. */
-.sound-toggle {
+/* Replay and sound: bare icons with a soft shadow, bottom right of the film. */
+.film-controls {
   position: absolute;
-  right: max(var(--edge), 1rem);
+  right: max(calc(var(--edge) - 0.625rem), 0.5rem);
   bottom: 1.25rem;
-  z-index: 2;
+  z-index: 3;
+  display: flex;
+  gap: 0.25rem;
+  pointer-events: none;
+}
+.film-btn {
+  pointer-events: auto;
   display: inline-flex;
   height: 2.75rem;
   width: 2.75rem;
@@ -469,11 +482,30 @@ body.home {
   filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.7)) drop-shadow(0 0 10px rgb(0 0 0 / 0.45));
   transition: opacity 0.2s ease;
 }
-.sound-toggle:hover {
+.film-btn:hover {
   opacity: 1;
 }
-.sound-toggle[hidden] {
+.film-btn[hidden] {
   display: none;
+}
+
+/* Clickable area over the film's own end-card button. Invisible; main.js sizes it and turns it
+   on only while that card is showing. */
+.film-cta {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  border-radius: 9999px;
+  font-size: 0;
+  color: transparent;
+}
+.film-cta.is-live {
+  display: block;
+  cursor: pointer;
+}
+.film-cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }
 .sound-toggle .icon-on,
 .sound-toggle .icon-off {
@@ -548,9 +580,12 @@ body.home {
     min-height: 3rem;
     padding: 0 1.75rem;
   }
-  .sound-toggle {
+  /* Replay at the left, sound at the right, either side of the button. */
+  .film-controls {
+    left: 0.75rem;
     right: 0.75rem;
     bottom: max(calc(4svh - 1.375rem), env(safe-area-inset-bottom));
+    justify-content: space-between;
   }
 }
 

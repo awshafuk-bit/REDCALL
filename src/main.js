@@ -78,29 +78,99 @@ if (demoForm) {
   })
 }
 
-/* Homepage film. Visitors who ask for reduced motion get the still poster and a play control,
-   and no scroll animation. */
+/* Homepage film. It plays once and stops on its end card, where the film draws a "Request a
+   demo" button; a real link is laid over that button so it works. Visitors who ask for reduced
+   motion get the still poster and a play control, and no scroll animation. */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const heroVideo = document.querySelector('[data-hero-video]')
 const soundButton = document.querySelector('[data-hero-sound]')
+const replayButton = document.querySelector('[data-hero-replay]')
+const filmCta = document.querySelector('[data-film-cta]')
+
+/* Where each film draws its end-card button, as fractions of the frame (left, top, right, bottom),
+   and when it appears. Measured from the files; update if the films change. */
+const END_BUTTON = {
+  desktop: [0.395, 0.695, 0.605, 0.8],
+  mobile: [0.275, 0.548, 0.73, 0.62],
+}
+const END_BUTTON_FROM = 25.5
 
 if (heroVideo) {
+  const holdAt = Number(heroVideo.dataset.holdAt) || 0
+  let held = false
+
   /* Portrait screens (phones, and tablets held upright) get the 9:16 film, everything else the
-     16:9 one, so cover never trims the captions much. Chosen here rather than with
-     <source media>, and swapped when the screen rotates or is resized across the line. */
+     16:9 one. Chosen here rather than with <source media>, and swapped when the screen rotates or
+     is resized across the line. */
   const phone = window.matchMedia('(orientation: portrait)')
   const useSource = () => {
     const kind = phone.matches ? 'mobile' : 'desktop'
-    const src = heroVideo.dataset[`src${kind === 'mobile' ? 'Mobile' : 'Desktop'}`]
-    const poster = heroVideo.dataset[`poster${kind === 'mobile' ? 'Mobile' : 'Desktop'}`]
     if (heroVideo.dataset.kind === kind) return
     const wasPlaying = heroVideo.dataset.kind && !heroVideo.paused
+    const wasHeld = held
     heroVideo.dataset.kind = kind
-    heroVideo.poster = poster
-    heroVideo.src = src
+    heroVideo.poster = heroVideo.dataset[kind === 'mobile' ? 'posterMobile' : 'posterDesktop']
+    heroVideo.src = heroVideo.dataset[kind === 'mobile' ? 'srcMobile' : 'srcDesktop']
+    /* A film already stopped on its end card stays there in the new size, without autoplaying. */
+    if (wasHeld) heroVideo.autoplay = false
     heroVideo.load()
-    if (!reducedMotion || wasPlaying) heroVideo.play().catch(() => {})
+    if (wasHeld) {
+      heroVideo.addEventListener(
+        'loadedmetadata',
+        () => {
+          heroVideo.currentTime = holdAt
+          heroVideo.pause()
+        },
+        { once: true },
+      )
+    } else if (!reducedMotion || wasPlaying) {
+      heroVideo.play().catch(() => {})
+    }
+  }
+
+  /* Lay the link over the film's own button, wherever object-fit and object-position put it. */
+  const placeCta = () => {
+    if (!filmCta || !heroVideo.videoWidth) return
+    const box = END_BUTTON[heroVideo.dataset.kind] || END_BUTTON.desktop
+    const style = getComputedStyle(heroVideo)
+    const cw = heroVideo.clientWidth
+    const ch = heroVideo.clientHeight
+    const scale = (style.objectFit === 'contain' ? Math.min : Math.max)(cw / heroVideo.videoWidth, ch / heroVideo.videoHeight)
+    const w = heroVideo.videoWidth * scale
+    const h = heroVideo.videoHeight * scale
+    const [px, py] = style.objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+    const x = (cw - w) * (Number.isNaN(px) ? 0.5 : px)
+    const y = (ch - h) * (Number.isNaN(py) ? 0.5 : py)
+    filmCta.style.left = `${x + box[0] * w}px`
+    filmCta.style.top = `${y + box[1] * h}px`
+    filmCta.style.width = `${(box[2] - box[0]) * w}px`
+    filmCta.style.height = `${(box[3] - box[1]) * h}px`
+  }
+  const setCtaLive = (live) => {
+    if (!filmCta) return
+    filmCta.classList.toggle('is-live', live)
+    filmCta.tabIndex = live ? 0 : -1
+    filmCta.setAttribute('aria-hidden', String(!live))
+  }
+
+  heroVideo.addEventListener('timeupdate', () => {
+    const t = heroVideo.currentTime
+    setCtaLive(t >= END_BUTTON_FROM)
+    /* The file fades to black at the very end, so stop on the lit end card and stay there. */
+    if (!held && holdAt && t >= holdAt) {
+      held = true
+      heroVideo.pause()
+    }
+  })
+  heroVideo.addEventListener('loadedmetadata', placeCta)
+  window.addEventListener('resize', placeCta)
+
+  const restart = () => {
+    held = false
+    setCtaLive(false)
+    heroVideo.currentTime = 0
+    heroVideo.play().catch(() => {})
   }
 
   if (reducedMotion) {
@@ -109,22 +179,33 @@ if (heroVideo) {
     heroVideo.controls = true
   }
   useSource()
-  phone.addEventListener('change', useSource)
+  phone.addEventListener('change', () => {
+    useSource()
+    placeCta()
+  })
 
-  /* Sound starts off. The icon shows the current state and swaps when it changes. */
-  if (soundButton && !reducedMotion) {
-    const showState = () => {
-      const muted = heroVideo.muted
-      soundButton.dataset.muted = String(muted)
-      soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off')
+  if (!reducedMotion) {
+    /* Sound starts off. The icon shows the current state and swaps when it changes. Turning sound
+       on after the film has stopped plays it again from the start. */
+    if (soundButton) {
+      const showState = () => {
+        const muted = heroVideo.muted
+        soundButton.dataset.muted = String(muted)
+        soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off')
+      }
+      soundButton.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted
+        if (!heroVideo.muted && (held || heroVideo.ended)) restart()
+        else if (heroVideo.paused) heroVideo.play().catch(() => {})
+      })
+      heroVideo.addEventListener('volumechange', showState)
+      showState()
+      soundButton.hidden = false
     }
-    soundButton.addEventListener('click', () => {
-      heroVideo.muted = !heroVideo.muted
-      if (heroVideo.paused) heroVideo.play().catch(() => {})
-    })
-    heroVideo.addEventListener('volumechange', showState)
-    showState()
-    soundButton.hidden = false
+    if (replayButton) {
+      replayButton.addEventListener('click', restart)
+      replayButton.hidden = false
+    }
   }
 }
 
