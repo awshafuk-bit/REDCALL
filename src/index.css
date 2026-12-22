@@ -3,15 +3,15 @@
 @theme {
   /* One type family for the whole site: Inter, the face the homepage and the film's wordmark use. */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-ink: #f4f4f5;
-  --color-ink-soft: #a1a1aa;
-  --color-paper: #000000;
-  --color-paper-tint: #000000;
-  --color-surface: #111113;
-  --color-line: #27272a;
+  --color-ink: #141413;
+  --color-ink-soft: #5e5d59;
+  --color-paper: #faf9f5;
+  --color-paper-tint: #faf9f5;
+  --color-surface: #f0eee6;
+  --color-line: #e8e6dc;
   --color-brand: #9f1d1d;
   --color-brand-dark: #7d1616;
-  --color-brand-text: #e58a8a;
+  --color-brand-text: #9f1d1d;
   --color-safe: #4ade80;
   --color-notice-bg: #fffbeb;
   --color-notice-border: #d69e2e;
@@ -21,13 +21,16 @@
 /* Design tokens as plain CSS variables on :root. Near-black page, off-white text, one red accent.
    The red is the brand red the site already used for its buttons. */
 :root {
-  --bg: #000000;
-  --text: #f4f4f5;
-  --text-soft: #a1a1aa;
-  --line: #27272a;
+  --bg: #faf9f5;
+  --text: #141413;
+  --text-soft: #5e5d59;
+  --line: #e8e6dc;
+  /* Strong text colour (headings, links), and the same as RGB for see-through tints. */
+  --fg: #141413;
+  --fg-rgb: 20 20 19;
   --accent: #9f1d1d;
   --accent-dark: #7d1616;
-  --accent-text: #e58a8a;
+  --accent-text: #9f1d1d;
 }
 
 html {
@@ -108,11 +111,11 @@ summary:focus-visible {
   }
   .btn-quiet {
     @apply inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-sm font-semibold text-[var(--color-ink)];
-    background: rgb(255 255 255 / 0.08);
+    background: rgb(var(--fg-rgb) / 0.08);
     transition: background-color 0.2s ease;
   }
   .btn-quiet:hover {
-    background: rgb(255 255 255 / 0.16);
+    background: rgb(var(--fg-rgb) / 0.16);
   }
   /* Safety notice: kept prominent with white text, no rule or box. */
   .callout {
@@ -141,7 +144,7 @@ summary:focus-visible {
      field is under 16px. Keeping it at 16px stops that without disabling pinch-zoom. */
   .field-input {
     @apply w-full rounded-lg px-4 py-3 text-base text-[var(--color-ink)] transition-colors duration-200 placeholder:text-[var(--color-ink-soft)];
-    background: #111113;
+    background: var(--color-surface);
     border: 1px solid rgba(255, 255, 255, 0.45);
   }
   .field-input:hover {
@@ -194,7 +197,7 @@ summary:focus-visible {
 body.home {
   --color-brand: #e11d2e;
   --color-brand-dark: #bd1826;
-  --color-brand-text: #ff6b76;
+  --color-brand-text: #c8102e;
 }
 
 :root {
@@ -242,11 +245,11 @@ body.home {
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--fg);
 }
 .wordmark img {
-  width: 28px;
-  height: 28px;
+  width: auto;
+  height: 34px;
 }
 .primary-nav {
   align-items: center;
@@ -266,12 +269,12 @@ body.home {
     background-color 0.15s ease;
 }
 .primary-nav .nav-link:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.06);
+  color: var(--fg);
+  background: rgb(var(--fg-rgb) / 0.06);
 }
 .primary-nav .nav-link[aria-current='page'] {
-  color: #fff;
-  background: rgb(255 255 255 / 0.1);
+  color: var(--fg);
+  background: rgb(var(--fg-rgb) / 0.1);
 }
 .btn-nav {
   display: none;
@@ -306,10 +309,10 @@ body.home {
   justify-content: center;
   margin-right: -0.625rem;
   border-radius: 9999px;
-  color: #fff;
+  color: var(--fg);
 }
 .nav-toggle:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(var(--fg-rgb) / 0.08);
 }
 .mobile-nav {
   padding: 0.5rem var(--edge) 1.5rem;
@@ -357,16 +360,126 @@ body.home {
 /* ---- Footer ---- */
 .site-footer {
   background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
 }
 .footer-inner {
-  padding: 4rem var(--edge) 2.5rem;
+  padding: clamp(3rem, 6vw, 5rem) var(--edge) clamp(2.5rem, 4vw, 3.5rem);
+}
+.footer-top,
+.footer-bottom {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .footer-top,
+  .footer-bottom {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-groups {
+    grid-column: 2 / 4;
+  }
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.footer-wordmark img {
+  width: auto;
+  height: 34px;
+}
+.footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.footer-group {
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.16);
+}
+.footer-group summary {
+  display: flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-ink-soft);
+  transition: color 0.15s ease;
+}
+.footer-group summary::-webkit-details-marker {
+  display: none;
+}
+.footer-group summary:hover,
+.footer-group[open] summary {
+  color: var(--fg);
+}
+.footer-group summary:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.footer-group .footer-heading {
+  font-weight: 400;
+  color: inherit;
+}
+.footer-chev {
+  transition: transform 0.2s ease;
+}
+.footer-group[open] .footer-chev {
+  transform: rotate(180deg);
+}
+.footer-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem 0 1.25rem;
+}
+.footer-bottom {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.footer-legal {
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+.footer-social {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0 -0.75rem;
+}
+.footer-note p {
+  margin-top: 0.25rem;
+  max-width: 24rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+@media (max-width: 767px) {
+  .footer-legal {
+    order: 3;
+  }
+}
+@media (min-width: 768px) {
+  .footer-note {
+    grid-column: 2 / 4;
+  }
 }
 .footer-heading {
   font-family: inherit;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
-  color: #fff;
+  color: var(--fg);
 }
 /* Store links: quiet but easy to find. Inline SVG marks, not official badge artwork. */
 .store-badge {
@@ -377,16 +490,16 @@ body.home {
   gap: 0.625rem;
   border-radius: 9999px;
   padding: 0 1rem 0 0.875rem;
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+  background: rgb(var(--fg-rgb) / 0.08);
+  color: var(--fg);
   line-height: 1.1;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 .store-badge:hover {
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
+  background: rgb(var(--fg-rgb) / 0.12);
+  color: var(--fg);
 }
 .store-badge svg {
   width: 18px;
@@ -428,7 +541,7 @@ body.home {
 /* ---- Hero: the company line large on the left, then the film full width below it. ---- */
 .hero {
   position: relative;
-  background: #000;
+  background: var(--color-paper);
 }
 .hero-intro {
   padding-top: clamp(2.5rem, 6vw, 5rem);
@@ -439,7 +552,7 @@ body.home {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
-  color: #fff;
+  color: var(--fg);
   max-width: 15ch;
 }
 .hero-sub {
@@ -464,7 +577,7 @@ body.home {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -486,6 +599,16 @@ body.home {
   height: 100%;
   object-fit: cover;
   background: #000;
+}
+/* Wide screens: a shorter frame than the film's own 16:9, still edge to edge. 2:1 trims about 7% off
+   the top and 4% off the bottom, which keeps every caption, the phone and the end card whole. */
+@media (orientation: landscape) {
+  .hero-frame {
+    aspect-ratio: 2 / 1;
+  }
+  .hero-video {
+    object-position: 50% 65%;
+  }
 }
 /* Portrait screens play the 9:16 film. Tall tablets cap it at one screen and show it whole. */
 @media (orientation: portrait) {
@@ -595,40 +718,40 @@ body.home {
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--fg);
   max-width: 14ch;
 }
 .statement {
-  padding: clamp(7rem, 16vw, 13rem) 0 clamp(4rem, 9vw, 8rem);
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
 }
 .lead {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   max-width: 36rem;
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   line-height: 1.6;
   color: var(--color-ink-soft);
 }
 .home-section {
-  padding: clamp(4rem, 9vw, 8rem) 0;
+  padding: clamp(2rem, 4vw, 3rem) 0;
 }
 .section-title {
   font-size: clamp(2rem, 4.4vw, 3.75rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.035em;
-  color: #fff;
+  color: var(--fg);
   max-width: 18ch;
 }
 .home-steps {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 .home-steps h3,
 .home-facts h3 {
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.2;
-  color: #fff;
+  color: var(--fg);
 }
 .home-steps .step-num {
   display: block;
@@ -645,8 +768,8 @@ body.home {
 }
 .home-facts {
   display: grid;
-  gap: clamp(2.25rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 @media (min-width: 768px) {
   .home-steps {
@@ -657,21 +780,21 @@ body.home {
   }
 }
 .honest-note {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   max-width: 36rem;
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--color-ink-soft);
 }
 .trust {
-  padding: clamp(4rem, 9vw, 8rem) 0;
+  padding: clamp(2rem, 4vw, 3rem) 0;
 }
 .trust-link {
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   font-weight: 500;
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-decoration-color: rgb(var(--fg-rgb) / 0.3);
   text-underline-offset: 0.3em;
   transition: text-decoration-color 0.2s ease;
 }
@@ -682,7 +805,7 @@ body.home {
   color: var(--color-brand-text);
 }
 .invite {
-  padding: clamp(4rem, 9vw, 8rem) 0 clamp(6rem, 12vw, 10rem);
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4rem);
 }
 .invite .btn-demo {
   margin-top: 2.5rem;
@@ -692,12 +815,12 @@ body.home {
    Inner pages: the same type and spacing as the homepage.
    ================================================================== */
 .page-intro {
-  padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
 }
 .page-intro .lead a {
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-color: rgb(var(--fg-rgb) / 0.35);
   text-underline-offset: 0.25em;
 }
 .page-title {
@@ -705,11 +828,11 @@ body.home {
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--fg);
   max-width: 16ch;
 }
 .page-body {
-  padding-bottom: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 .prose p {
   max-width: 40rem;
@@ -721,16 +844,16 @@ body.home {
   margin-top: 1.25rem;
 }
 .prose a {
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-color: rgb(var(--fg-rgb) / 0.35);
   text-underline-offset: 0.25em;
 }
 .prose a:hover {
-  text-decoration-color: #fff;
+  text-decoration-color: var(--fg);
 }
 .prose strong {
-  color: #fff;
+  color: var(--fg);
   font-weight: 500;
 }
 
@@ -738,12 +861,12 @@ body.home {
 .topic {
   display: grid;
   gap: 1rem;
-  padding: clamp(2.25rem, 4.5vw, 3.75rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
 }
 .topic h2 {
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.15;
-  color: #fff;
+  color: var(--fg);
 }
 @media (min-width: 1024px) {
   .topic {
@@ -756,20 +879,20 @@ body.home {
 .step {
   display: grid;
   gap: 0.75rem 2rem;
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
 }
 .step-num {
   font-size: clamp(3.5rem, 8vw, 7rem);
   font-weight: 600;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: rgb(255 255 255 / 0.45);
+  color: rgb(var(--fg-rgb) / 0.45);
   font-variant-numeric: tabular-nums;
 }
 .step h2 {
   font-size: clamp(1.625rem, 3vw, 2.5rem);
   line-height: 1.12;
-  color: #fff;
+  color: var(--fg);
   max-width: 22ch;
 }
 .step p {
@@ -786,7 +909,7 @@ body.home {
   max-width: 40rem;
   font-size: 1.0625rem;
   line-height: 1.7;
-  color: #fff;
+  color: var(--fg);
 }
 .note a {
   text-decoration: underline;
@@ -798,7 +921,7 @@ body.home {
   max-width: 52rem;
 }
 .faq-item + .faq-item {
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.08);
 }
 .faq-q {
   margin: 0;
@@ -810,17 +933,17 @@ body.home {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.75rem 0;
+  padding: 1.25rem 0;
   text-align: left;
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--fg);
   cursor: pointer;
 }
 .faq-q button:hover .faq-icon {
-  color: #fff;
+  color: var(--fg);
 }
 .faq-icon {
   position: relative;
@@ -860,7 +983,7 @@ body.home {
   overflow: hidden;
 }
 .faq-a .prose {
-  padding-bottom: 2rem;
+  padding-bottom: 1.5rem;
 }
 .faq-a[data-collapsed='true'] {
   grid-template-rows: 0fr;
@@ -872,14 +995,14 @@ body.home {
 
 /* One quiet invitation at the end of each page. */
 .page-invite {
-  padding: clamp(4rem, 9vw, 7rem) 0 clamp(5rem, 10vw, 8rem);
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4rem);
 }
 .page-invite p {
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--fg);
 }
 .page-invite .btn-demo {
   margin-top: 1.75rem;
@@ -893,7 +1016,7 @@ body.home {
 .label {
   display: block;
   margin-bottom: 1.25rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -908,11 +1031,11 @@ body.home {
   gap: 1.25rem;
   overflow: hidden;
   padding: 1rem 0 1rem var(--edge);
-  background: #0b0b0c;
+  background: var(--color-surface);
 }
 .ticker-label {
   flex: none;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -938,7 +1061,7 @@ body.home {
   align-items: center;
   white-space: nowrap;
   font-size: 0.9375rem;
-  color: #fff;
+  color: var(--fg);
 }
 .ticker-track li::after {
   content: '';
@@ -974,14 +1097,14 @@ body.home {
 
 /* Closing call to action, the same on every page. */
 .closing {
-  padding: clamp(5rem, 11vw, 9rem) 0;
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
 }
 .closing h2 {
   font-size: clamp(2rem, 4.6vw, 4rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
-  color: #fff;
+  color: var(--fg);
   max-width: 18ch;
 }
 .closing .btn-demo {
@@ -1000,12 +1123,12 @@ body.home {
 }
 .card {
   border-radius: 1.25rem;
-  background: #0f0f10;
+  background: var(--color-surface);
   padding: clamp(1.75rem, 3vw, 2.5rem);
 }
 .card-num {
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
   color: var(--color-brand-text);
@@ -1014,7 +1137,7 @@ body.home {
   margin-top: 1.5rem;
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.2;
-  color: #fff;
+  color: var(--fg);
 }
 .card p {
   margin-top: 0.75rem;
@@ -1028,9 +1151,9 @@ body.home {
   color: var(--color-ink-soft);
 }
 .security-contact a {
-  color: #fff;
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-color: rgb(var(--fg-rgb) / 0.35);
   text-underline-offset: 0.25em;
 }
 
@@ -1039,7 +1162,7 @@ body.home {
   display: grid;
   align-items: center;
   gap: 2rem 4rem;
-  padding: clamp(3rem, 6vw, 5rem) 0;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
 }
 @media (min-width: 900px) {
   .shot-step {
@@ -1049,7 +1172,7 @@ body.home {
 .shot-step h2 {
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
   line-height: 1.1;
-  color: #fff;
+  color: var(--fg);
 }
 .shot-step .step-num {
   display: block;
@@ -1071,11 +1194,11 @@ body.home {
   margin-inline: auto;
   align-items: center;
   justify-content: center;
-  border: 2px dashed rgb(255 255 255 / 0.25);
+  border: 2px dashed rgb(var(--fg-rgb) / 0.25);
   border-radius: 2rem;
   padding: 1.5rem;
   text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   line-height: 1.6;
   letter-spacing: 0.06em;
@@ -1084,4 +1207,540 @@ body.home {
 }
 .hero-actions {
   margin-top: 2.25rem;
+}
+
+/* ==================================================================
+   Type: a serif for the big headings, Inter for reading, JetBrains Mono for small labels.
+   Source Serif 4 is a free stand-in for the serif-headline look; it is not Anthropic's own face.
+   ================================================================== */
+:root {
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+.hero-title,
+.display,
+.section-title,
+.page-title,
+.closing h2,
+.page-invite p,
+.topic h2,
+.step h2,
+.card h2,
+.shot-step h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.hero-title {
+  line-height: 1.04;
+}
+.topic h2,
+.step h2,
+.card h2,
+.shot-step h2 {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.section-title {
+  max-width: 22ch;
+}
+/* Store links as solid dark pills, so they read as the two ways to get the app. */
+.footer-badges .store-badge {
+  background: var(--fg);
+  color: var(--color-paper);
+}
+.footer-badges .store-badge:hover {
+  background: #000;
+  color: var(--color-paper);
+}
+
+/* ---- Menu: quiet outlined pills, like the reference site. ---- */
+.primary-nav {
+  gap: 0.5rem;
+}
+.primary-nav .nav-link {
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgb(var(--fg-rgb) / 0.14);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--fg);
+  background: transparent;
+}
+.primary-nav .nav-link:hover {
+  color: var(--fg);
+  background: var(--color-surface);
+  border-color: rgb(var(--fg-rgb) / 0.22);
+}
+.primary-nav .nav-link[aria-current='page'] {
+  color: var(--fg);
+  background: var(--color-surface);
+  border-color: rgb(var(--fg-rgb) / 0.3);
+}
+.btn-nav {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ---- Logo: larger mark. ---- */
+.wordmark img,
+.footer-wordmark img {
+  height: 42px;
+}
+.wordmark {
+  font-size: 1.375rem;
+}
+
+/* ---- Step numbers: small red mono labels over a thin rule, not big grey digits. ---- */
+.step-num,
+.home-steps .step-num,
+.shot-step .step-num {
+  display: block;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--color-brand-text);
+}
+
+/* ---- Step numbers, Japanese style: a large brush-weight kanji numeral (壱 弐 参, the formal numerals used on seals and banknotes) in brand red,
+   with the step number set vertically beside it, like a seal on a print. ---- */
+.step-num,
+.home-steps .step-num,
+.shot-step .step-num {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.step-kanji {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-size: clamp(4.5rem, 8vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--color-brand);
+}
+.step-index {
+  writing-mode: vertical-rl;
+  padding: 0.35rem 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--color-brand-text);
+}
+
+/* The film's end card is white: once it is showing, dark icons, and on phones the floating
+   button steps aside because the card has its own. */
+.hero-frame:has(.film-cta.is-live) .film-btn {
+  color: #141413;
+  filter: none;
+}
+.hero-frame:has(.film-cta.is-live) .hero-cta {
+  display: none;
+}
+
+/* ---- Step numbers: large Roman numerals in brand red, step number set vertically beside. ---- */
+.step-roman {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 8vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  color: var(--color-brand);
+}
+
+/* ---- Security: the longer location card reads as paragraphs. ---- */
+.card p + p {
+  margin-top: 0.625rem;
+}
+
+/* ==================================================================
+   How It Works: three small looping animations that tell the story.
+   They play only while on screen (main.js adds .is-playing) and show their
+   finished state, still, when the visitor prefers less motion.
+   ================================================================== */
+.demo {
+  --demo-red: #e11d2e;
+  --demo-ink: #f4f4f5;
+  --demo-dim: #8a8a90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+}
+.demo *,
+.demo *::before {
+  animation-play-state: paused;
+}
+.demo.is-playing *,
+.demo.is-playing *::before {
+  animation-play-state: running;
+}
+.demo-phone {
+  width: min(100%, 15.5rem);
+  aspect-ratio: 9 / 18.5;
+  padding: 0.5rem;
+  border-radius: 2.25rem;
+  background: #1c1c1e;
+  box-shadow: 0 24px 50px -24px rgb(20 20 19 / 0.45);
+}
+.demo-screen {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 1.1rem 1rem;
+  border-radius: 1.8rem;
+  background: #0d0d0f;
+  color: var(--demo-ink);
+  font-size: 0.75rem;
+}
+.demo-bar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.demo-live {
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background: rgb(74 222 128 / 0.15);
+  color: #4ade80;
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+/* Step 1: three taps, then choose what is happening. 7s loop. */
+.demo-alert {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  margin-top: 22%;
+}
+.demo-alert-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #ff5a4a, var(--demo-red));
+  box-shadow: 0 0 40px rgb(225 29 46 / 0.45);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  animation: demo-press 7s infinite;
+}
+.demo-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--demo-red);
+  border-radius: 50%;
+  opacity: 0;
+}
+.demo-ring-1 { animation: demo-ring-1 7s infinite; }
+.demo-ring-2 { animation: demo-ring-2 7s infinite; }
+.demo-ring-3 { animation: demo-ring-3 7s infinite; }
+.demo-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+.demo-dots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #3a3a3e;
+}
+.demo-dots i:nth-child(1) { animation: demo-dot-1 7s infinite; }
+.demo-dots i:nth-child(2) { animation: demo-dot-2 7s infinite; }
+.demo-dots i:nth-child(3) { animation: demo-dot-3 7s infinite; }
+.demo-hint {
+  margin-top: 0.6rem;
+  color: var(--demo-dim);
+  font-size: 0.6875rem;
+}
+.demo-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem 0.9rem 1.2rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #1c1c1f;
+  transform: translateY(105%);
+  animation: demo-sheet 7s infinite;
+}
+.demo-sheet p {
+  font-weight: 600;
+}
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.demo-chips span {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #3a3a3e;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+}
+.demo-chips .demo-pick {
+  animation: demo-pick 7s infinite;
+}
+@keyframes demo-press {
+  0%, 11%, 13.5%, 23%, 25.5%, 35%, 37.5%, 100% { transform: scale(1); }
+  12%, 24%, 36% { transform: scale(0.92); }
+}
+@keyframes demo-ring-1 {
+  0%, 11.9% { opacity: 0; transform: scale(0.95); }
+  12% { opacity: 0.8; transform: scale(1); }
+  22%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes demo-ring-2 {
+  0%, 23.9% { opacity: 0; transform: scale(0.95); }
+  24% { opacity: 0.8; transform: scale(1); }
+  34%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes demo-ring-3 {
+  0%, 35.9% { opacity: 0; transform: scale(0.95); }
+  36% { opacity: 0.8; transform: scale(1); }
+  46%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes demo-dot-1 { 0%, 11.9% { background: #3a3a3e; } 12%, 94% { background: var(--demo-red); } 100% { background: #3a3a3e; } }
+@keyframes demo-dot-2 { 0%, 23.9% { background: #3a3a3e; } 24%, 94% { background: var(--demo-red); } 100% { background: #3a3a3e; } }
+@keyframes demo-dot-3 { 0%, 35.9% { background: #3a3a3e; } 36%, 94% { background: var(--demo-red); } 100% { background: #3a3a3e; } }
+@keyframes demo-sheet {
+  0%, 44% { transform: translateY(105%); }
+  52%, 92% { transform: translateY(0); }
+  99%, 100% { transform: translateY(105%); }
+}
+@keyframes demo-pick {
+  0%, 63% { background: transparent; border-color: #3a3a3e; }
+  66%, 92% { background: var(--demo-red); border-color: var(--demo-red); }
+  100% { background: transparent; border-color: #3a3a3e; }
+}
+
+/* Step 2: every phone lights up at the same moment. 6s loop. */
+.demo-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  width: min(100%, 22rem);
+}
+.demo-mini {
+  position: relative;
+  display: flex;
+  aspect-ratio: 9 / 17;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18% 0.3rem 0;
+  border: 0.3rem solid #1c1c1e;
+  border-radius: 1.1rem;
+  background: #0d0d0f;
+  animation: demo-light 6s infinite;
+}
+.demo-mini::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem;
+  border: 2px solid var(--demo-red);
+  border-radius: 1.5rem;
+  opacity: 0;
+  animation: demo-wave 6s infinite;
+}
+.demo-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.92);
+  color: #141413;
+  font-size: 0.5625rem;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  animation: demo-card 6s infinite;
+}
+.demo-card b {
+  color: var(--demo-red);
+  font-weight: 700;
+}
+.demo-caption {
+  margin-top: 1.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  animation: demo-caption 6s infinite;
+}
+@keyframes demo-light {
+  0%, 24% { background: #0d0d0f; }
+  27%, 86% { background: #3a0d10; }
+  95%, 100% { background: #0d0d0f; }
+}
+@keyframes demo-wave {
+  0%, 25% { opacity: 0; transform: scale(0.9); }
+  27% { opacity: 0.9; transform: scale(0.95); }
+  45%, 100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes demo-card {
+  0%, 25% { opacity: 0; transform: translateY(-0.5rem); }
+  30%, 86% { opacity: 1; transform: translateY(0); }
+  95%, 100% { opacity: 0; transform: translateY(-0.5rem); }
+}
+@keyframes demo-caption {
+  0%, 28% { opacity: 0.25; }
+  34%, 86% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+/* Step 3: replies come in live, then an update goes to everyone. 8s loop. */
+.demo-subhead {
+  width: 100%;
+  margin-top: 1.25rem;
+  color: var(--demo-dim);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.demo-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+.demo-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.75rem;
+  background: #1c1c1f;
+}
+.demo-list em {
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.demo-list em:not(.demo-stay) {
+  position: absolute;
+  right: 0.7rem;
+}
+.demo-wait {
+  color: var(--demo-dim);
+}
+.demo-safe {
+  color: #4ade80;
+  opacity: 0;
+}
+.demo-help {
+  color: #ff6b76;
+  opacity: 0;
+}
+.demo-list li:nth-child(1) .demo-wait { animation: demo-out-1 8s infinite; }
+.demo-list li:nth-child(1) .demo-safe { animation: demo-in-1 8s infinite; }
+.demo-list li:nth-child(2) .demo-wait { animation: demo-out-2 8s infinite; }
+.demo-list li:nth-child(2) .demo-safe { animation: demo-in-2 8s infinite; }
+.demo-list li:nth-child(3) .demo-wait { animation: demo-out-3 8s infinite; }
+.demo-list li:nth-child(3) .demo-help { animation: demo-in-3 8s infinite; }
+.demo-row-help { animation: demo-row 8s infinite; }
+.demo-update {
+  position: absolute;
+  inset: auto 0.8rem 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--demo-red);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(1rem);
+  animation: demo-update 8s infinite;
+}
+@keyframes demo-out-1 { 0%, 14% { opacity: 1; } 17%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes demo-in-1 { 0%, 14% { opacity: 0; } 17%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demo-out-2 { 0%, 28% { opacity: 1; } 31%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes demo-in-2 { 0%, 28% { opacity: 0; } 31%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demo-out-3 { 0%, 42% { opacity: 1; } 45%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes demo-in-3 { 0%, 42% { opacity: 0; } 45%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes demo-row {
+  0%, 42% { box-shadow: inset 0 0 0 1px transparent; }
+  45%, 94% { box-shadow: inset 0 0 0 1px #ff6b76; }
+  100% { box-shadow: inset 0 0 0 1px transparent; }
+}
+@keyframes demo-update {
+  0%, 58% { opacity: 0; transform: translateY(1rem); }
+  63%, 92% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(1rem); }
+}
+
+/* Less motion: no loops, just the finished picture of each step. */
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::before {
+    animation: none !important;
+  }
+  .demo-dots i { background: var(--demo-red); }
+  .demo-sheet { transform: none; }
+  .demo-chips .demo-pick { background: var(--demo-red); border-color: var(--demo-red); }
+  .demo-mini { background: #3a0d10; }
+  .demo-card { opacity: 1; transform: none; }
+  .demo-list .demo-wait:not(.demo-stay) { opacity: 0; }
+  .demo-safe, .demo-help { opacity: 1; }
+  .demo-row-help { box-shadow: inset 0 0 0 1px #ff6b76; }
+  .demo-update { opacity: 1; transform: none; }
+}
+/* Keep the page's paragraph style out of the phone screens. */
+.shot-step .demo p {
+  max-width: none;
+  margin-top: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: inherit;
+}
+.shot-step .demo .demo-hint {
+  margin-top: 0.6rem;
+  font-size: 0.6875rem;
+  color: var(--demo-dim);
+}
+.shot-step .demo .demo-subhead {
+  margin-top: 1.25rem;
+  font-size: 0.625rem;
+  color: var(--demo-dim);
+}
+.shot-step .demo .demo-sheet p {
+  font-weight: 600;
+}
+.shot-step .demo .demo-caption {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
 }

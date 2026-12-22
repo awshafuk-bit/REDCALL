@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.3 9.3 25.4 15.9" role="img" aria-label="RedCall">
+  <g fill="none" stroke="#D7261E" stroke-linecap="round">
+    <path d="M9.25 22 A6.75 6.75 0 0 1 22.75 22" stroke-width="3" />
+    <path d="M4.9 22 A11.1 11.1 0 0 1 27.1 22" stroke-width="2.6" />
+  </g>
+  <circle cx="16" cy="22" r="2.9" fill="#D7261E" />
+</svg>

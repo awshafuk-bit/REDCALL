@@ -241,3 +241,15 @@ document.querySelectorAll('[data-faq-toggle]').forEach((button) => {
   set(false)
   button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'))
 })
+
+// How It Works animations: play only while on screen.
+const demos = document.querySelectorAll('.demo')
+if (demos.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-playing', e.isIntersecting)),
+    { threshold: 0.25 },
+  )
+  demos.forEach((d) => io.observe(d))
+} else {
+  demos.forEach((d) => d.classList.add('is-playing'))
+}
