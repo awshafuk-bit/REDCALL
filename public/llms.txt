@@ -2,7 +2,7 @@
 
 > RedCall is the Australian-built emergency alert app for workplaces. One alert reaches every phone at once and shows live who is safe and who needs help.
 
-RedCall is made by Valmere Group Pty Ltd (ABN 13 702 167 780), Melbourne, Australia. It is available on iPhone and Android. In an emergency, always call 000 first. RedCall supports a workplace's emergency plan; it does not replace calling 000 or the building's alarm system, and it does not contact emergency services.
+RedCall is built by Valmere Group in Melbourne, Australia. It is available on iPhone and Android. In an emergency, always call 000 first. RedCall supports a workplace's emergency plan; it does not replace calling 000 or the building's alarm system, and it does not contact emergency services.
 
 ## Who it is for
 
