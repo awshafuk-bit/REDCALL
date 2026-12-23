@@ -2322,3 +2322,8 @@ main p.form-consent {
     content: none;
   }
 }
+
+/* About: two short lines under the heading. */
+.about-intro .lead + .lead {
+  margin-top: 0.5rem;
+}
