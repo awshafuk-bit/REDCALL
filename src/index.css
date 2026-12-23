@@ -2411,4 +2411,16 @@ main p.form-consent {
     gap: 0;
     margin-top: 0.375rem;
   }
+  /* Every company-details row the same height as the tappable email and phone rows. */
+  .footer-col-legal address {
+    gap: 0;
+  }
+  .footer-col-legal address > a {
+    padding-block: 0;
+  }
+  .footer-col-legal address > span {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
 }
