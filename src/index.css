@@ -2327,3 +2327,88 @@ main p.form-consent {
 .about-intro .lead + .lead {
   margin-top: 0.5rem;
 }
+
+/* ==================================================================
+   Footer: three columns. Brand and apps, link lists, company details.
+   ================================================================== */
+.footer-cols {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .footer-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+}
+.footer-col-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.footer-col-brand .footer-badges {
+  margin-top: 0.25rem;
+}
+.footer-by {
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+.footer-col-brand .footer-social {
+  margin: -0.5rem 0 0 -0.75rem;
+}
+.footer-col-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+@media (min-width: 640px) {
+  .footer-col-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.footer-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+.footer-list .footer-link {
+  overflow-wrap: anywhere;
+}
+.footer-col-legal address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.footer-col-legal address span:first-child {
+  font-weight: 500;
+  color: var(--fg);
+}
+.footer-000 {
+  margin-top: 1.25rem;
+  max-width: 22rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.footer-copy {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+/* Phones and tablets: links already have 44px tap areas, so drop the extra gap. */
+@media (max-width: 1023px) {
+  .footer-list ul {
+    gap: 0;
+    margin-top: 0.375rem;
+  }
+}
