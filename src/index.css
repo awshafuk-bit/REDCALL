@@ -2198,7 +2198,7 @@ main p.facts-strip {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
     center / 0.8rem no-repeat;
 }
-.demo-card {
+.demo-form-card {
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   border-radius: 1.25rem;
   background: var(--color-surface);
