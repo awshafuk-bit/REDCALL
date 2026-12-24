@@ -50,10 +50,8 @@ if (demoForm) {
     if (message) message.hidden = !bad
     return !bad
   }
+  /* Errors appear only after pressing submit, then update as the field is fixed. */
   fields.forEach((input) => {
-    input.addEventListener('blur', () => {
-      if (input.value.trim()) showFieldState(input)
-    })
     input.addEventListener('input', () => {
       if (input.classList.contains('is-invalid')) showFieldState(input)
     })
