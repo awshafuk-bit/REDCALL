@@ -2424,3 +2424,113 @@ main p.form-consent {
     align-items: center;
   }
 }
+
+/* ==================================================================
+   About page: intro, facts table, simple demo form.
+   No reveal or pop animations on this page.
+   ================================================================== */
+.about-block {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+.about-block .section-title {
+  margin-top: 0.75rem;
+}
+.about-narrow p,
+.demo-col > p {
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+.facts-table {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+.facts-table > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.facts-table dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.facts-table dd {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+@media (max-width: 559px) {
+  .facts-table > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.about-page a:not([class]) {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--fg-rgb) / 0.35);
+  text-underline-offset: 0.2em;
+}
+.about-page a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+main#main p.find-note {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.demo-simple {
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+.demo-col {
+  max-width: 520px;
+}
+.demo-simple .demo-form {
+  margin-top: 1.75rem;
+}
+/* Simple form: fixed labels, darker border on focus, no glow. */
+.demo-simple .field-input,
+.demo-simple .field-input.is-invalid:focus {
+  transition: none;
+  box-shadow: none;
+}
+.demo-simple .field-input {
+  border-color: #b5b1a8;
+}
+.demo-simple .field-input:hover {
+  border-color: #8f8b83;
+}
+.demo-simple .field-input:focus {
+  border-color: var(--fg);
+  box-shadow: none;
+}
+.demo-simple .field-input.is-invalid:focus {
+  border-color: #c8102e;
+}
+main p.form-send-error {
+  font-size: 0.875rem;
+  color: #c8102e;
+}
+main#main p.demo-thanks-line {
+  margin-top: 1.75rem;
+  font-size: 1.0625rem;
+  color: var(--fg);
+}
+.demo-thanks-line[hidden] {
+  display: none;
+}
+.demo-thanks-line:focus {
+  outline: none;
+}
+@media (max-width: 639px) {
+  .demo-simple .demo-submit {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+.about-lead {
+  max-width: 44rem;
+}
